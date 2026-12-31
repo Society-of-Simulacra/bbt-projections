@@ -207,7 +207,7 @@ main.merged .chh.in .band{padding:10px 14px}
   <div class="row" style="margin:0 0 6px"><button type="button" class="pill" id="shLink">Copy link</button><button type="button" class="pill" id="shCode">Copy settings code</button></div>
   <textarea id="shIn" rows="2" placeholder="Paste a settings code here" aria-label="Settings code"></textarea>
   <div class="row" style="margin:6px 0 0"><button type="button" class="pill" id="shLoad">Load settings</button><button type="button" class="pill" id="shClose">Close</button></div></div>
- <span id="ver" hidden>v1.11.2 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
+ <span id="ver" hidden>v1.12.0 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
  <span id="updChip" hidden style="display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid #e2e8f0;background:#f1f5f9;color:#334155"></span>
 </div></header>
 <div id="bar"><div class="hw"><div class="sum" id="sum" aria-live="polite" style="margin:0"></div><div class="row" id="views" style="margin:0"></div></div></div>
@@ -2650,7 +2650,7 @@ main.merged .chh.in .band{padding:10px 14px}
       const fbaFuelSurchargePct = Math.min(100, Math.max(0, state.fbaFuelSurchargePct === undefined ? 3.5 : state.fbaFuelSurchargePct));
       const fbaSeasonMode = [&#x27;auto&#x27;, &#x27;peak&#x27;, &#x27;base&#x27;].includes(state.fbaSeasonMode) ? state.fbaSeasonMode : &#x27;auto&#x27;;
       const nowDate = new Date();
-      if (window.__amzMonthOffset) nowDate.setMonth(nowDate.getMonth() + window.__amzMonthOffset);
+      if (window.__amzMonthOffset) { nowDate.setDate(1); nowDate.setMonth(nowDate.getMonth() + window.__amzMonthOffset); }
       const mm = nowDate.getMonth() + 1, dd = nowDate.getDate();
       const peakByCalendar = (mm === 10 &amp;&amp; dd &gt;= 15) || mm === 11 || mm === 12 || (mm === 1 &amp;&amp; dd &lt;= 14);
       const fbaSeasonPeak = fbaSeasonMode === &#x27;auto&#x27; ? peakByCalendar : (fbaSeasonMode === &#x27;peak&#x27;);
@@ -2671,10 +2671,12 @@ main.merged .chh.in .band{padding:10px 14px}
       const fbaShare = Math.min(1, Math.max(0, state.amazonSharePct / 100));
       const fbmShare = 1 - fbaShare;
 
-      const cpc = Math.max(0.01, state.cpc);
+      const cpc = Math.max(0.01, state.cpc) * ((window.__amzMonthOffset &amp;&amp; typeof AMZ_SEASON !== &#x27;undefined&#x27;) ? AMZ_SEASON[mm].cpm : 1);
       const rawConvRate = Math.min(1, Math.max(0, state.convRatePct / 100));
       const fbm = evaluateFbmHealth();
-      const effectiveConvRate = rawConvRate * fbm.multiplier;
+      // Seasonality in the month-by-month view: the same planning table as the Meta and TikTok pages (cost per click with CPM, conversion), by calendar month.
+      const amzSeas = (window.__amzMonthOffset &amp;&amp; typeof AMZ_SEASON !== &#x27;undefined&#x27;) ? AMZ_SEASON[mm] : { cpm: 1, cvr: 1 };
+      const effectiveConvRate = rawConvRate * fbm.multiplier * amzSeas.cvr;
 
       // Combined fork: price sensitivity 2 (Bijmolt, van Heerde &amp; Pieters 2005 meta-analysis, mean 2.62), the same as
       // the Meta and TikTok pages. Orders move with the buyer&#x27;s total (item + shipping) against the default 300% markup
@@ -2687,7 +2689,7 @@ main.merged .chh.in .band{padding:10px 14px}
       const cpcEff = adSpend &gt; AMZ_SAT_FROM ? cpc * (1 + AMZ_SAT_STEP * Math.log2(adSpend / AMZ_SAT_FROM)) : cpc;
       const adClicks = adSpend &gt; 0 ? adSpend / cpcEff : 0;
       const adOrders = adClicks * effectiveConvRate * priceFactor;
-      const organicBase = Math.max(0, state.organicOrders) * priceFactor;
+      const organicBase = Math.max(0, state.organicOrders) * priceFactor * amzSeas.cvr;
       const kOrganic = Number.isFinite(+state.organicPerAdOrder) ? Math.max(0, +state.organicPerAdOrder) : AMZ_K_DEF;
       const organicEarned = kOrganic * (window.__amzPrevAd !== undefined ? window.__amzPrevAd : adOrders);
       const organicOrders = organicBase + organicEarned;
@@ -4608,6 +4610,8 @@ main.merged .chh.in .band{padding:10px 14px}
 /* Combined-calculator channel interface (fork only; see ../INTERFACE.md) */
 const AMZ_START={y:2027,m:2,label:&#x27;2027-02&#x27;}; /* growth timeline: Amazon FBM + Sponsored Products from Feb 2027 */
 const AMZ_START_BUDGET=100;
+/* Seasonality: the same table as the Meta and TikTok pages (index 1 = January): November and December raise cost per click and conversion together; January to April are the quiet months. */
+const AMZ_SEASON=[{cpm:1,cvr:1},{cpm:.85,cvr:.85},{cpm:.9,cvr:.9},{cpm:.95,cvr:.95},{cpm:.95,cvr:.95},{cpm:1,cvr:.95},{cpm:1,cvr:.95},{cpm:.95,cvr:.9},{cpm:1,cvr:.95},{cpm:1,cvr:1},{cpm:1.05,cvr:1.05},{cpm:1.3,cvr:1.35},{cpm:1.25,cvr:1.45}];
 function amzStartOffset(){const n=new Date();return Math.max(0,(AMZ_START.y-n.getFullYear())*12+(AMZ_START.m-1-n.getMonth()))}
 /* Budget ramp (audit, all three pages): +20% every 4 days from the $100 test is ×4 a month; month i averages launch × 4^i × 3 ÷ ln 4 (×2.16, ×8.66, ×34.6), capped at the target */
 function amzBudget(i){const B=Math.max(0,+state.monthlyAdSpend||0);if(!state.adRamp||B&lt;=AMZ_START_BUDGET)return B;return Math.min(B,AMZ_START_BUDGET*Math.pow(4,i)*3/Math.log(4))}
@@ -7570,7 +7574,7 @@ show();
 
 /* update check: runs by itself on the web copy. It reads version.json next to the page (no-store) and compares its build with this page's.
    Quiet wherever there is no version.json (the hosted artifact, a file opened from the phone). Reload is a tap, never automatic; settings are saved on the device either way. */
-const BBT_BUILD='19e124ce3480',BBT_VERSION='1.11.2';
+const BBT_BUILD='2cb5b64e24fe',BBT_VERSION='1.12.0';
 async function bbtCheckUpdate(){if(!/^https?:$/.test(location.protocol))return;let j;try{const r=await fetch(new URL('version.json',location.href).href,{cache:'no-store'});if(!r.ok)return;j=await r.json()}catch(e){return}
  const c=document.getElementById('updChip');if(!c||!j||!j.build)return;c.hidden=false;
  if(j.build===BBT_BUILD){c.textContent='✓ Latest version (v'+BBT_VERSION+')';c.style.background='#ecfdf5';c.style.color='#065f46';c.style.borderColor='#a7f3d0';return}
