@@ -207,7 +207,7 @@ main.merged .chh.in .band{padding:10px 14px}
   <div class="row" style="margin:0 0 6px"><button type="button" class="pill" id="shLink">Copy link</button><button type="button" class="pill" id="shCode">Copy settings code</button></div>
   <textarea id="shIn" rows="2" placeholder="Paste a settings code here" aria-label="Settings code"></textarea>
   <div class="row" style="margin:6px 0 0"><button type="button" class="pill" id="shLoad">Load settings</button><button type="button" class="pill" id="shClose">Close</button></div></div>
- <span id="ver" hidden>v1.20.2 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
+ <span id="ver" hidden>v1.20.3 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
  <span id="updChip" hidden style="display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid #e2e8f0;background:#f1f5f9;color:#334155"></span>
 </div></header>
 <div id="bar"><div class="hw"><div class="sum" id="sum" aria-live="polite" style="margin:0"></div><div class="row" id="views" style="margin:0"></div></div></div>
@@ -4760,7 +4760,7 @@ function amzPriceFlags(){const m=computeModel(),f=v=&gt;&#x27;$&#x27;+(+v).toFix
  &lt;div class=&quot;rounded-lg border border-rose-200 bg-white px-2.5 py-2 text-[11px] leading-relaxed text-slate-800&quot;&gt;&lt;div class=&quot;font-bold text-rose-800 text-xs mb-1&quot;&gt;What Amazon does if your price is higher than the same set elsewhere&lt;/div&gt;
   &lt;p&gt;Amazon compares your price plus shipping with recent prices &lt;b&gt;on and off Amazon&lt;/b&gt;: other sellers, the maker’s own shop, other stores, and your own website. Its Fair Pricing Policy treats a price “significantly higher” than those as harmful to customers. Amazon doesn’t publish how much higher is too high. What Amazon may do, from mildest to most serious (these are options it can take, not a fixed order or a certainty):&lt;/p&gt;
   &lt;ul class=&quot;list-disc pl-4 mt-1 space-y-0.5&quot;&gt;
-   &lt;li&gt;&lt;b&gt;You lose the Buy Box (Featured Offer).&lt;/b&gt; Your listing stays up, but the “Add to Cart” and “Buy Now” buttons disappear for your offer, so shoppers have to tap “See All Buying Options” to find you, and fewer do. A 2026 Georgetown study found sales rank about 12% worse within 48 hours of the Buy Box being suppressed (it measured sales rank, not units sold). Your Sponsored Products ads &lt;b&gt;can stop running&lt;/b&gt; too (sellers report this; Amazon’s pages weren’t reachable to confirm it).&lt;/li&gt;
+   &lt;li&gt;&lt;b&gt;You lose the Buy Box (Featured Offer).&lt;/b&gt; Your listing stays up, but the “Add to Cart” and “Buy Now” buttons disappear for your offer, so shoppers have to tap “See All Buying Options” to find you, and fewer do. A 2026 Georgetown study found sales rank about 12% worse within 48 hours of the Buy Box being suppressed (it measured sales rank, not units sold). Your Sponsored Products ads &lt;b&gt;can stop running&lt;/b&gt; too (sellers report this; not confirmed on Amazon’s own pages).&lt;/li&gt;
    &lt;li&gt;&lt;b&gt;Your offer is switched off as a “potential pricing error”.&lt;/b&gt; It shows in Seller Central under Pricing Health and stays inactive until you lower the price. Amazon may show a reference price to aim for.&lt;/li&gt;
    &lt;li&gt;&lt;b&gt;In serious or repeated cases, Amazon can suspend or close your selling account.&lt;/b&gt;&lt;/li&gt;
   &lt;/ul&gt;
@@ -7701,7 +7701,7 @@ show();
 
 /* update check: runs by itself on the web copy. It reads version.json next to the page (no-store) and compares its build with this page's.
    Quiet wherever there is no version.json (the hosted artifact, a file opened from the phone). Reload is a tap, never automatic; settings are saved on the device either way. */
-const BBT_BUILD='7b67589123f5',BBT_VERSION='1.20.2';
+const BBT_BUILD='244afb549eef',BBT_VERSION='1.20.3';
 async function bbtCheckUpdate(){if(!/^https?:$/.test(location.protocol))return;let j;try{const r=await fetch(new URL('version.json',location.href).href,{cache:'no-store'});if(!r.ok)return;j=await r.json()}catch(e){return}
  const c=document.getElementById('updChip');if(!c||!j||!j.build)return;c.hidden=false;
  if(j.build===BBT_BUILD){c.textContent='✓ Latest version (v'+BBT_VERSION+')';c.style.background='#ecfdf5';c.style.color='#065f46';c.style.borderColor='#a7f3d0';return}
