@@ -207,7 +207,7 @@ main.merged .chh.in .band{padding:10px 14px}
   <div class="row" style="margin:0 0 6px"><button type="button" class="pill" id="shLink">Copy link</button><button type="button" class="pill" id="shCode">Copy settings code</button></div>
   <textarea id="shIn" rows="2" placeholder="Paste a settings code here" aria-label="Settings code"></textarea>
   <div class="row" style="margin:6px 0 0"><button type="button" class="pill" id="shLoad">Load settings</button><button type="button" class="pill" id="shClose">Close</button></div></div>
- <span id="ver" hidden>v1.14.0 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
+ <span id="ver" hidden>v1.14.1 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
  <span id="updChip" hidden style="display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid #e2e8f0;background:#f1f5f9;color:#334155"></span>
 </div></header>
 <div id="bar"><div class="hw"><div class="sum" id="sum" aria-live="polite" style="margin:0"></div><div class="row" id="views" style="margin:0"></div></div></div>
@@ -1337,7 +1337,7 @@ main.merged .chh.in .band{padding:10px 14px}
               &lt;/span&gt;
             &lt;/div&gt;
             &lt;p class=&quot;text-[11px] text-slate-600 mt-0.5&quot;&gt;
-              Defaults to &lt;strong&gt;the maker’s barcodes ($0)&lt;/strong&gt;, because you resell other makers’ sets: list each one against its existing Amazon listing with the barcode on its box, or use a GTIN exemption if it has none. GS1 tiers below apply only to a product under your own brand (10 items = Basic $157.50/yr) using GS1 Canada tiers, with instant switching to &lt;strong&gt;GTIN Exemption ($0)&lt;/strong&gt;, &lt;strong&gt;Custom Annual Cost&lt;/strong&gt;, and optional &lt;strong&gt;Per-Unit UPC Sticker/Label Cost&lt;/strong&gt;.
+              Defaults to &lt;strong&gt;the maker’s barcodes ($0)&lt;/strong&gt;, because you resell other makers’ sets: list each one with the barcode on its box (on the set’s Amazon listing if one exists, which hasn’t been checked yet), or use a GTIN exemption if it has none. GS1 tiers below apply only to a product under your own brand (10 items = Basic $157.50/yr) using GS1 Canada tiers, with instant switching to &lt;strong&gt;GTIN Exemption ($0)&lt;/strong&gt;, &lt;strong&gt;Custom Annual Cost&lt;/strong&gt;, and optional &lt;strong&gt;Per-Unit UPC Sticker/Label Cost&lt;/strong&gt;.
             &lt;/p&gt;
           &lt;/div&gt;
 
@@ -2318,7 +2318,7 @@ main.merged .chh.in .band{padding:10px 14px}
           { k: &#x27;300% Markup ($60.00)&#x27;, v: &#x27;75.0% gross margin on item price before shipping, gateway fees, and ads.&#x27; },
           { k: &#x27;$100.00/mo Ads&#x27;, v: &#x27;~87 clicks @ $1.15 CPC × 6.0% CVR ≈ 5.2 ad orders; organic orders are earned later (0.5 per earlier ad order, estimate).&#x27; },
           { k: &#x27;100% FBM / 0% FBA&#x27;, v: &#x27;You pick, pack &amp; ship via FlagShip (100% FBM); $0 FBA unit or warehouse storage fees.&#x27; },
-          { k: &#x27;Maker’s barcodes ($0/mo)&#x27;, v: &#x27;You resell other makers’ sets, so each is listed with the barcode on its box against the existing listing (GTIN exemption if none). Own GS1 codes only for an own-brand product. Healthy FBM Buy Box metrics.&#x27; }
+          { k: &#x27;Maker’s barcodes ($0/mo)&#x27;, v: &#x27;You resell other makers’ sets, so each is listed with the barcode on its box, joining the set’s Amazon listing if one exists (not checked yet; GTIN exemption if no barcode). Own GS1 codes only for an own-brand product. Healthy FBM Buy Box metrics.&#x27; }
         ],
         partnershipNote: &#x27;Baseline keeps trademarked brand protection active at 100% FBM (you ship) / 0% FBA listed with the makers’ barcodes so partners retain shipping control and catalog integrity.&#x27;
       },
@@ -3951,7 +3951,7 @@ main.merged .chh.in .band{padding:10px 14px}
             : `${u.tierInfo.label}`;
 
       document.getElementById(&#x27;dispGs1TierDetail&#x27;).textContent = u.upcMode === &#x27;exempt&#x27;
-        ? &#x27;No barcode fee: you list other makers’ sets with the barcode on their box (matching the existing Amazon listing), or apply for a GTIN exemption for sets with no barcode. Buy your own GS1 codes only for a product sold under your own brand.&#x27;
+        ? &#x27;No barcode fee: you list other makers’ sets with the barcode on their box (joining the set’s Amazon listing if one exists; not checked yet), or apply for a GTIN exemption for sets with no barcode. Buy your own GS1 codes only for a product sold under your own brand.&#x27;
         : u.tierInfo.activationFee &gt; 0
           ? `${u.tierInfo.label}: ${formatCAD(u.tierInfo.annualFee)}/yr + ${formatCAD(u.tierInfo.activationFee)} one-time activation (${u.tierInfo.coversCount ? &#x27;covers count&#x27; : &#x27;exceeds tier cap&#x27;}).`
           : `${u.tierInfo.label}: ${formatCAD(u.tierInfo.annualFee)}/yr (${u.tierInfo.coversCount ? `covers up to ${u.tierInfo.capacity}` : `exceeds ${u.tierInfo.capacity} cap`}).`;
@@ -4770,7 +4770,7 @@ function amzPriceFlags(){const m=computeModel(),f=v=&gt;&#x27;$&#x27;+(+v).toFix
  const C={high:&#x27;border-rose-300 bg-rose-50 text-rose-900&#x27;,warn:&#x27;border-amber-300 bg-amber-50 text-amber-900&#x27;,ok:&#x27;border-emerald-300 bg-emerald-50 text-emerald-900&#x27;};
  const draw=()=&gt;{const F=amzPriceFlags(),cp=document.getElementById(&#x27;amzCP&#x27;),cc=document.getElementById(&#x27;amzCC&#x27;);if(document.activeElement!==cp)cp.value=+state.compPrice||&#x27;&#x27;;cc.value=state.compCur===&#x27;USD&#x27;?&#x27;USD&#x27;:&#x27;CAD&#x27;;
   const worst=F.some(x=&gt;x.lv===&#x27;high&#x27;)?&#x27;high&#x27;:F.some(x=&gt;x.lv===&#x27;warn&#x27;)?&#x27;warn&#x27;:&#x27;ok&#x27;;c.className=&#x27;rounded-xl border p-3 space-y-2 &#x27;+(worst===&#x27;high&#x27;?&#x27;border-rose-300 bg-rose-50/60&#x27;:worst===&#x27;warn&#x27;?&#x27;border-amber-300 bg-amber-50/60&#x27;:&#x27;border-emerald-300 bg-emerald-50/60&#x27;);
-  const L=F.length?F:[{lv:&#x27;ok&#x27;,t:&#x27;No pricing problems at these settings: Amazon matches your store price. Enter the lowest price elsewhere to check other sellers.&#x27;}];
+  const L=F.length?F:[{lv:&#x27;ok&#x27;,t:&#x27;Your Amazon price is set to your store price. Enter the lowest price elsewhere to check other sellers.&#x27;}];
   document.getElementById(&#x27;amzPF&#x27;).innerHTML=L.map(x=&gt;`&lt;div class=&quot;rounded-lg border px-2.5 py-1.5 ${C[x.lv]}&quot;&gt;&lt;b&gt;${x.lv===&#x27;high&#x27;?&#x27;Problem&#x27;:x.lv===&#x27;warn&#x27;?&#x27;Watch&#x27;:&#x27;OK&#x27;}:&lt;/b&gt; ${x.t}&lt;/div&gt;`).join(&#x27;&#x27;)};
  c.addEventListener(&#x27;input&#x27;,e=&gt;{if(e.target.id!==&#x27;amzCP&#x27;)return;const v=parseFloat(e.target.value);BBT_CHANNEL.snap();state.compPrice=Number.isFinite(v)&amp;&amp;v&gt;0?v:0;renderAll();draw();document.dispatchEvent(new Event(&#x27;change&#x27;))});
  c.addEventListener(&#x27;change&#x27;,e=&gt;{if(e.target.id!==&#x27;amzCC&#x27;)return;BBT_CHANNEL.snap();state.compCur=e.target.value;renderAll();draw();document.dispatchEvent(new Event(&#x27;change&#x27;))});
@@ -7434,7 +7434,7 @@ function renderCombo(R){const Q=R.Q,M=R.months,ok=R.ok;if(!ok.length){$('comboIn
  <ol style="margin:6px 0 0;padding-left:20px;line-height:1.55">
   <li><b>January: fix the basics.</b> Website fixes, a bilingual sticker on each box, and an insurance quote (see the checklist).</li>
   <li><b>From January: new pages for Google and regular posts.</b> About 8 pages a month; they take about 4 months to rank, so expect little before May.</li>
-  <li><b>February: a small Amazon test.</b> About 10 sets with small ads ($100 a month: about 260 clicks over 3 months, enough to learn the real cost per sale). It passes if ad sales cost under <span id="planPass">the pass mark in the Amazon section</span>. List them with the barcode on each box against the existing Amazon listings, so no barcodes to buy.</li>
+  <li><b>February: a small Amazon test.</b> About 10 sets with small ads ($100 a month: about 260 clicks over 3 months, enough to learn the real cost per sale). It passes if ad sales cost under <span id="planPass">the pass mark in the Amazon section</span>. List them with the barcode on each box, so no barcodes to buy. Not checked yet: whether each set is already on Amazon.ca and what other sellers charge. Look that up first (Amazon pricing check), because the figures assume your store price can win sales there.</li>
   <li><b>March: a small Facebook and Instagram test</b> at $200 a month. Keep it only if each ad sale costs less than it earns.</li>
   <li><b>When TikTok Shop opens in Canada</b> (announced for the first half of 2027; planned here for July): post videos that link to Shop. Expect little at first: at 10,000 views a month on a new account it makes about $25 to $40 a month, growing as followers do. Reselling a maker’s sets on TikTok Shop may need a letter from each maker (see the checklist).</li>
   <li><b>Optional, the owner’s call: boxes printed with your own brand.</b> Not in the figures above. See <a href="#j-brand" data-jump="brand">Own brand</a> for what it takes and what it gets you.</li>
@@ -7479,7 +7479,7 @@ function renderCombo(R){const Q=R.Q,M=R.months,ok=R.ok;if(!ok.length){$('comboIn
   <div class="grid4" style="margin-top:12px"><div><label for="ovIn">Overlap between channels (% of ad orders)</label><input type="number" id="ovIn" step="5" min="0" max="100"></div>
   <p class="small" style="grid-column:span 3;margin:0">With ads on two or more channels, some buyers see more than one ad and would have bought anyway, so the channel with the most ad orders is kept whole and this share of every other channel’s ad orders is taken off. Estimate, 30% by default, and a judgement call: no study measures how many buyers two channels’ ads both win. Related evidence only: Ruler Analytics found ad platforms together claim 30–50% more conversions than happen, but these calculators model orders from clicks and conversion rates (benchmarks that are themselves platform-reported), not from platform reports. Lost orders are valued at each channel’s contribution per ad order. Organic, TikTok Shop, repeat and Amazon organic orders are not touched. Set 0 to see the upper estimate.</p></div></div>
  <div class="card" id="j-prod"><h3>Shared product</h3>
-  <p class="small">One set, sold on every channel. Set its cost here and it is written into every selected channel. One price everywhere: Amazon lists at the same item price and shipping as your store, and its 15% referral fee comes out of margin, so Amazon’s Fair Pricing Policy has no reason to pull the Featured Offer.</p>
+  <p class="small">One set, sold on every channel. Set its cost here and it is written into every selected channel. One price everywhere: Amazon lists at the same item price and shipping as your store, and its 15% referral fee comes out of margin, so your price is never above your own store’s. That’s the only price check done so far. Other sellers’ prices for the same sets on Amazon.ca haven’t been looked up, and if theirs are lower, they get the Featured Offer and the Amazon sales in these figures won’t happen. Enter the lowest price elsewhere in the Amazon pricing check.</p>
   <div id="cWarn"></div>
   <div class="grid4" style="margin-top:10px">
    <div><label for="sp-cogs">Unit cost, COGS ($)</label><input type="number" id="sp-cogs" step="0.5" min="0.01" value="${sp.cogs}"></div>
@@ -7618,7 +7618,7 @@ show();
 
 /* update check: runs by itself on the web copy. It reads version.json next to the page (no-store) and compares its build with this page's.
    Quiet wherever there is no version.json (the hosted artifact, a file opened from the phone). Reload is a tap, never automatic; settings are saved on the device either way. */
-const BBT_BUILD='2ff3ec4bd382',BBT_VERSION='1.14.0';
+const BBT_BUILD='ef0b22af08c5',BBT_VERSION='1.14.1';
 async function bbtCheckUpdate(){if(!/^https?:$/.test(location.protocol))return;let j;try{const r=await fetch(new URL('version.json',location.href).href,{cache:'no-store'});if(!r.ok)return;j=await r.json()}catch(e){return}
  const c=document.getElementById('updChip');if(!c||!j||!j.build)return;c.hidden=false;
  if(j.build===BBT_BUILD){c.textContent='✓ Latest version (v'+BBT_VERSION+')';c.style.background='#ecfdf5';c.style.color='#065f46';c.style.borderColor='#a7f3d0';return}
