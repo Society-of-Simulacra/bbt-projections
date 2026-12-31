@@ -207,7 +207,7 @@ main.merged .chh.in .band{padding:10px 14px}
   <div class="row" style="margin:0 0 6px"><button type="button" class="pill" id="shLink">Copy link</button><button type="button" class="pill" id="shCode">Copy settings code</button></div>
   <textarea id="shIn" rows="2" placeholder="Paste a settings code here" aria-label="Settings code"></textarea>
   <div class="row" style="margin:6px 0 0"><button type="button" class="pill" id="shLoad">Load settings</button><button type="button" class="pill" id="shClose">Close</button></div></div>
- <span id="ver" hidden>v1.6.1 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
+ <span id="ver" hidden>v1.7.0 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
  <span id="updChip" hidden style="display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid #e2e8f0;background:#f1f5f9;color:#334155"></span>
 </div></header>
 <div id="bar"><div class="hw"><div class="sum" id="sum" aria-live="polite" style="margin:0"></div><div class="row" id="views" style="margin:0"></div></div></div>
@@ -7190,7 +7190,7 @@ function renderChart(R){const box=$('cChart');if(!box)return;const ok=R.ok,Y0=20
  g+=lab.map(L=>`<text x="${L.x+8}" y="${L.y+4}" font-size="11.5" font-weight="700" fill="${L.c}">${esc(L.txt)}</text>`).join('');
  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly net profit by channel, 2027" style="width:100%;height:auto;display:block">${g}</svg>`;
  const part=S.filter(s=>!s.full).map(s=>CH[s.id].n);
- const yr=CB.reduce((a,p)=>a+p.v,0);$('cChartNote').textContent=`${CB.length?`The dashed black line is all channels combined: shared bills counted once and overlap removed, as in the totals, ${cad0(yr)} net over 2027. It uses calendar months (Jan–Dec 2027), so it will not match the headline above, which adds each channel’s own first 3 months. `:''}Coloured lines are each channel’s own monthly net from the month it starts on the growth timeline (tap a point for the figures). Below the solid dark line it loses money.${part.length?` ${part.join(' and ')} ${part.length>1?'show their':'shows its'} first 3 months only, because ${part.length>1?'those pages report':'that page reports'} 3 months to the combined view.`:''}`}
+ const yr=CB.reduce((a,p)=>a+p.v,0);{const pc=document.getElementById('planCash');if(pc){let run=0,low=0,lowM=-1,pos=-1;for(const p of CB){run+=p.v;if(run<low){low=run;lowM=p.x}}for(const p of CB){if(p.v>0){pos=p.x;break}}pc.textContent=CB.length?`At these settings the business runs ${low<0?`${cad0(-low)} behind at its lowest point (${M[lowM]} 2027)`:'ahead every month'}, ${pos>=0?`has its first profitable month in ${M[pos]}`:'has no profitable month in 2027'}, and ends 2027 at ${cad0(yr)} (shared bills counted once, see the chart).`:''}}$('cChartNote').textContent=`${CB.length?`The dashed black line is all channels combined: shared bills counted once and overlap removed, as in the totals, ${cad0(yr)} net over 2027. It uses calendar months (Jan–Dec 2027), so it will not match the headline above, which adds each channel’s own first 3 months. `:''}Coloured lines are each channel’s own monthly net from the month it starts on the growth timeline (tap a point for the figures). Below the solid dark line it loses money.${part.length?` ${part.join(' and ')} ${part.length>1?'show their':'shows its'} first 3 months only, because ${part.length>1?'those pages report':'that page reports'} 3 months to the combined view.`:''}`}
 function chQ(d){const Q={net:0,revenue:0,total:0,orders:0,ad:0,fixed:0};for(const m of d.ms)for(const k in Q)Q[k]+=m[k];return Q}
 const cls=v=>v<0?'neg':'pos';
 const fig=(txt,why,c='')=>`<span class="fig ${c}" tabindex="0" role="button" data-why="${esc(why)}">${txt}</span>`;
@@ -7333,7 +7333,7 @@ function applyLayout(){const mg=merged(),tp=mg&&layout==='topic';$('topicBar').c
  document.querySelectorAll('[data-lay]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.lay===layout));b.onclick=()=>{layout=b.dataset.lay;try{localStorage.setItem(KEY+'-layout',layout)}catch(e){}renderViews();applyLayout();scrollTo({top:$('j-dir')?$('j-dir').getBoundingClientRect().top+scrollY-80:0})}})}
 const frameTopics=()=>TOPICS.map((t,i)=>i).filter(i=>isFrameTopic(i)&&sel.some(id=>topicSels(id,i).length));
 const prevT=t=>{const L=frameTopics(),i=L.indexOf(t);return i>0?L[i-1]:-1},nextT=t=>{const L=frameTopics(),i=L.indexOf(t);return i>=0&&i<L.length-1?L[i+1]:-1};
-function setTopic(t,scroll){topicI=t;try{localStorage.setItem(KEY+'-topic',String(t))}catch(e){}applyLayout();if(scroll){const e=$('topicBar');scrollTo({top:e.getBoundingClientRect().top+scrollY-($('bar').offsetHeight+4),behavior:'smooth'})}}
+function setTopic(t,scroll){topicI=t;try{localStorage.setItem(KEY+'-topic',String(t))}catch(e){}applyLayout();if(scroll){const e=$('topicBar');scrollTo({top:e.getBoundingClientRect().top+scrollY-8,behavior:'smooth'})}}
 const CHDESC={};
 let built='';
 function renderCombo(R){const Q=R.Q,M=R.months,ok=R.ok;if(!ok.length){$('comboIn').innerHTML='<p>Loading…</p>';built='';return}
@@ -7342,6 +7342,22 @@ function renderCombo(R){const Q=R.Q,M=R.months,ok=R.ok;if(!ok.length){$('comboIn
   const sp=JSON.parse(localStorage.getItem(KEY+'-prod')||'null')||R.D[ok[0]].prod;
   $('comboIn').innerHTML=`<h2 id="j-top">${names}: one combined calculator</h2>
  <p class="small">One page for every channel you picked. The totals and the settings the channels share (the product and the fixed monthly bills) are here once. Below them come each channel’s own sections, with that channel’s presets, optimizers, ads and fees. Change anything anywhere and the totals update.</p>
+<div class="card" id="j-plan"><h3>Recommended plan</h3>
+ <ol style="margin:6px 0 0;padding-left:20px;line-height:1.55">
+  <li><b>January: fix the basics.</b> Website fixes, a bilingual sticker on each box, and an insurance quote (see the checklist).</li>
+  <li><b>From January: new pages for Google and regular posts.</b> About 8 pages a month; they take about 4 months to rank, so expect little before May.</li>
+  <li><b>February: a small Amazon test.</b> About 10 sets with small ads ($50 a month). Only 10 barcodes are needed for that.</li>
+  <li><b>March: a small Facebook and Instagram test</b> at $200 a month. Keep it only if each ad sale costs less than it earns.</li>
+  <li><b>When TikTok Shop opens in Canada</b> (announced for the first half of 2027; planned here for July): post videos that link to Shop.</li>
+ </ol>
+ <p class="small" style="margin-top:6px">Grow only what pays: each step has a stop rule in its channel’s section. <span id="planCash"></span></p>
+ <h3 style="margin-top:14px">Up-front costs</h3>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left">Paid once</th><th style="text-align:right">10 sets</th><th style="text-align:right">All 377</th></tr></thead><tbody>
+  <tr><td>Trademark filing (CIPO)</td><td style="text-align:right">$478.15</td><td style="text-align:right">$478.15</td></tr>
+  <tr><td>GS1 barcodes, first year</td><td style="text-align:right">$157.50</td><td style="text-align:right">$1,202.25</td></tr>
+  <tr><td><b>Total</b></td><td style="text-align:right"><b>$635.65</b></td><td style="text-align:right"><b>$1,680.40</b></td></tr>
+ </tbody></table></div>
+ <p class="small" style="margin-top:6px">This is cash you pay up front. The monthly figures on this page already spread them out (trademark $39.85 a month; barcodes $78.75 a month for all 377 items, about $13 for 10), so don’t add them again. The trademark is optional for selling, but Amazon Brand Registry needs it. GS1: Basic $157.50 a year for 10 barcodes; Advanced $945 a year plus $257.25 activation for more than 100 (GS1 Canada). The Amazon section assumes all 377 items until you change its item count. <b>Optional:</b> liability insurance, about $45 a month, off by default. Monthly bills and ad budgets are in each channel and the totals.</p></div>
  <div class="card" id="j-chart"><h3>Net profit by month, 2027</h3><div id="cChart"></div><p class="small" id="cChartNote" style="margin-top:6px"></p></div>
  <div class="card" id="j-dir"><div id="cDir"></div></div>
  <div class="kpis" id="cKpis"></div>
@@ -7403,7 +7419,7 @@ for(const id of IDS){const p=document.querySelector('#h-'+id+' p');if(p)CHDESC[i
 let flashT;function flash(t){$('load').textContent=t;clearTimeout(flashT);flashT=setTimeout(()=>{$('load').textContent=''},4000)}
 
 function renderViews(){
- $('views').innerHTML=merged()?'<span class="lab">Jump to</span><span class="jump">'+[['chart','Chart','var(--acc)'],['dir','Directory','var(--acc)'],['top','Totals','var(--acc)'],['prod','Product','var(--acc)'],['fixed','Fixed stack','var(--acc)'],...sel.map(id=>[id,CH[id].n,CH[id].c]),['check','Checklist','var(--acc)']].map(([k,n,c])=>`<a href="#j-${k}" data-jump="${k}" style="--c:${c}"><span class="dot"></span>${n}</a>`).join('')+'</span><span class="lab" style="margin-left:8px">Layout</span><span class="seg br"><button type="button" data-lay="topic" aria-pressed="false">By topic</button><button type="button" data-lay="channel" aria-pressed="false">By channel</button></span>':'';
+ $('views').innerHTML=merged()?'<span class="lab">Jump to</span><span class="jump">'+[['plan','Plan','var(--acc)'],['chart','Chart','var(--acc)'],['dir','Directory','var(--acc)'],['top','Totals','var(--acc)'],['prod','Product','var(--acc)'],['fixed','Fixed stack','var(--acc)'],...sel.map(id=>[id,CH[id].n,CH[id].c]),['check','Checklist','var(--acc)']].map(([k,n,c])=>`<a href="#j-${k}" data-jump="${k}" style="--c:${c}"><span class="dot"></span>${n}</a>`).join('')+'</span><span class="lab" style="margin-left:8px">Layout</span><span class="seg br"><button type="button" data-lay="topic" aria-pressed="false">By topic</button><button type="button" data-lay="channel" aria-pressed="false">By channel</button></span>':'';
  $('seg').querySelectorAll('[data-sel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sel==='all'?sel.length===IDS.length:sel.includes(b.dataset.sel))));
  $('title').textContent='BBT Interactive Projections — '+sel.map(id=>CH[id].full).join(' + ');document.title='BBT projections: '+sel.map(id=>CH[id].full).join(' + ');}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a||a.closest('iframe'))return;e.preventDefault();const t=$('j-'+a.dataset.jump);if(t)scrollEl(t)});
@@ -7486,7 +7502,7 @@ show();
 
 /* update check: runs by itself on the web copy. It reads version.json next to the page (no-store) and compares its build with this page's.
    Quiet wherever there is no version.json (the hosted artifact, a file opened from the phone). Reload is a tap, never automatic; settings are saved on the device either way. */
-const BBT_BUILD='411adec3b2d6',BBT_VERSION='1.6.1';
+const BBT_BUILD='74204522459c',BBT_VERSION='1.7.0';
 async function bbtCheckUpdate(){if(!/^https?:$/.test(location.protocol))return;let j;try{const r=await fetch(new URL('version.json',location.href).href,{cache:'no-store'});if(!r.ok)return;j=await r.json()}catch(e){return}
  const c=document.getElementById('updChip');if(!c||!j||!j.build)return;c.hidden=false;
  if(j.build===BBT_BUILD){c.textContent='✓ Latest version (v'+BBT_VERSION+')';c.style.background='#ecfdf5';c.style.color='#065f46';c.style.borderColor='#a7f3d0';return}
