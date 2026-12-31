@@ -207,7 +207,7 @@ main.merged .chh.in .band{padding:10px 14px}
   <div class="row" style="margin:0 0 6px"><button type="button" class="pill" id="shLink">Copy link</button><button type="button" class="pill" id="shCode">Copy settings code</button></div>
   <textarea id="shIn" rows="2" placeholder="Paste a settings code here" aria-label="Settings code"></textarea>
   <div class="row" style="margin:6px 0 0"><button type="button" class="pill" id="shLoad">Load settings</button><button type="button" class="pill" id="shClose">Close</button></div></div>
- <span id="ver" hidden>v1.13.0 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
+ <span id="ver" hidden>v1.13.1 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
  <span id="updChip" hidden style="display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid #e2e8f0;background:#f1f5f9;color:#334155"></span>
 </div></header>
 <div id="bar"><div class="hw"><div class="sum" id="sum" aria-live="polite" style="margin:0"></div><div class="row" id="views" style="margin:0"></div></div></div>
@@ -4748,6 +4748,7 @@ function amzPriceFlags(){const m=computeModel(),f=v=&gt;&#x27;$&#x27;+(+v).toFix
  const base=m.baseSellingPrice,amz=m.retailPrice,land=m.orderGrossProceeds,cp=Math.max(0,+state.compPrice||0),usd=state.compCur===&#x27;USD&#x27;,cpCad=cp*(usd?AMZ_USD_CAD:1);
  if(amz&gt;base+0.005){const pct=(amz/base-1)*100;out.push({lv:&#x27;high&#x27;,k:&#x27;store&#x27;,t:`Amazon item ${f(amz)} is ${pct.toFixed(1)}% above your own store&#x27;s ${f(base)}. Amazon&#x27;s Fair Pricing Policy counts a price significantly higher than recent prices on or off Amazon (your store included) as harmful, and can remove the Featured Offer. Set the referral adjustment back to 0%.`})}
  if(cp&gt;0){const pct=(land/cpCad-1)*100;if(pct&gt;0.05)out.push({lv:pct&gt;=10?&#x27;high&#x27;:&#x27;warn&#x27;,k:&#x27;other&#x27;,t:`Buyers pay ${f(land)} on Amazon, ${pct.toFixed(0)}% more than the ${f(cpCad)} CAD${usd?` (${f(cp)} USD × ${AMZ_USD_CAD})`:&#x27;&#x27;} this set costs elsewhere. Amazon compares against other sellers and the maker&#x27;s own store too; a gap this size ${pct&gt;=10?&#x27;risks losing the Featured Offer or a pricing-error deactivation&#x27;:&#x27;is worth watching&#x27;}. Price at or below ${f(cpCad)} landed, or don&#x27;t list this set on Amazon.`});else out.push({lv:&#x27;ok&#x27;,k:&#x27;other&#x27;,t:`Amazon landed price ${f(land)} is at or below the ${f(cpCad)} CAD lowest price elsewhere.`})}
+ if(!(cp&gt;0))out.push({lv:&#x27;warn&#x27;,k:&#x27;other&#x27;,t:`Not checked yet: so far the only check is that Amazon matches your own store&#x27;s price. Amazon also compares your price with other sellers of the same set on and off Amazon (Amazon.ca, the maker&#x27;s own shop, other stores). Before listing a set, look up its lowest price elsewhere, item plus shipping, and enter it below.`});
  if(m.blendedContributionPerOrder&lt;3)out.push({lv:&#x27;high&#x27;,k:&#x27;margin&#x27;,t:`Amazon leaves ${f(m.blendedContributionPerOrder)} a sale after the 15% referral, product and shipping, so it ${m.blendedContributionPerOrder&lt;0?&#x27;loses money&#x27;:&#x27;is not worth listing&#x27;} at this price (and raising the Amazon price above your store breaks parity).`});
  if(amz&gt;0&amp;&amp;m.shippingCharged/amz&gt;=1)out.push({lv:&#x27;warn&#x27;,k:&#x27;ship&#x27;,t:`Shipping ${f(m.shippingCharged)} is ${(m.shippingCharged/amz*100).toFixed(0)}% of the ${f(amz)} item price; Amazon also reviews shipping fees under the same policy. Bundle low-priced sets or skip them on Amazon.`});
  return out}
@@ -7578,7 +7579,7 @@ show();
 
 /* update check: runs by itself on the web copy. It reads version.json next to the page (no-store) and compares its build with this page's.
    Quiet wherever there is no version.json (the hosted artifact, a file opened from the phone). Reload is a tap, never automatic; settings are saved on the device either way. */
-const BBT_BUILD='2313ea5c4909',BBT_VERSION='1.13.0';
+const BBT_BUILD='bd6195a166c7',BBT_VERSION='1.13.1';
 async function bbtCheckUpdate(){if(!/^https?:$/.test(location.protocol))return;let j;try{const r=await fetch(new URL('version.json',location.href).href,{cache:'no-store'});if(!r.ok)return;j=await r.json()}catch(e){return}
  const c=document.getElementById('updChip');if(!c||!j||!j.build)return;c.hidden=false;
  if(j.build===BBT_BUILD){c.textContent='✓ Latest version (v'+BBT_VERSION+')';c.style.background='#ecfdf5';c.style.color='#065f46';c.style.borderColor='#a7f3d0';return}
