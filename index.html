@@ -207,7 +207,7 @@ main.merged .chh.in .band{padding:10px 14px}
   <div class="row" style="margin:0 0 6px"><button type="button" class="pill" id="shLink">Copy link</button><button type="button" class="pill" id="shCode">Copy settings code</button></div>
   <textarea id="shIn" rows="2" placeholder="Paste a settings code here" aria-label="Settings code"></textarea>
   <div class="row" style="margin:6px 0 0"><button type="button" class="pill" id="shLoad">Load settings</button><button type="button" class="pill" id="shClose">Close</button></div></div>
- <span id="ver" hidden>v1.10.0 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
+ <span id="ver" hidden>v1.11.1 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
  <span id="updChip" hidden style="display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid #e2e8f0;background:#f1f5f9;color:#334155"></span>
 </div></header>
 <div id="bar"><div class="hw"><div class="sum" id="sum" aria-live="polite" style="margin:0"></div><div class="row" id="views" style="margin:0"></div></div></div>
@@ -453,7 +453,7 @@ main.merged .chh.in .band{padding:10px 14px}
             100% FBM (You Ship) / 0% FBA
           &lt;/span&gt;
           &lt;span id=&quot;headerUpcBadge&quot; class=&quot;inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200 tabular-nums&quot;&gt;
-            GS1: 10 Items ($13.13/mo)
+            Maker’s barcodes ($0/mo)
           &lt;/span&gt;
           &lt;span id=&quot;headerPresetBadge&quot; class=&quot;inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-300 tabular-nums&quot;&gt;
             Preset: Baseline ($100 Ads)
@@ -599,7 +599,7 @@ main.merged .chh.in .band{padding:10px 14px}
             Baseline ($100 Ads)
           &lt;/span&gt;
           &lt;h2 id=&quot;presetBannerTitle&quot; class=&quot;text-xs sm:text-sm font-bold text-slate-900 leading-snug&quot;&gt;
-            Starter FBM Baseline ($100/mo Ads • 100% FBM You Ship / 0% FBA • 10 GS1 Items)
+            Starter FBM Baseline ($100/mo Ads • 100% FBM You Ship / 0% FBA • Maker’s Barcodes)
           &lt;/h2&gt;
         &lt;/div&gt;
         &lt;div class=&quot;flex flex-wrap items-center gap-1.5&quot;&gt;
@@ -614,7 +614,7 @@ main.merged .chh.in .band{padding:10px 14px}
       &lt;/div&gt;
 
       &lt;p id=&quot;presetBannerDescription&quot; class=&quot;text-xs text-slate-700 leading-relaxed&quot;&gt;
-        Starts with $15.00 COGS at 300% markup ($60.00 item price + $12.85 shipping), $100.00/mo ad spend, 100% FBM (you pack &amp;amp; ship via FlagShip) / 0% FBA (Amazon ships), GS1 Canada registry for 10 test items (Basic, $157.50/yr = $13.13/mo), trademarked brand mode, and healthy FBM Featured Offer metrics.
+        Starts with $15.00 COGS at 300% markup ($60.00 item price + $12.85 shipping), $100.00/mo ad spend, 100% FBM (you pack &amp;amp; ship via FlagShip) / 0% FBA (Amazon ships), the makers’ barcodes ($0; GS1 only for an own-brand product), trademarked brand mode, and healthy FBM Featured Offer metrics.
       &lt;/p&gt;
 
       &lt;div id=&quot;presetRationaleGrid&quot; class=&quot;grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]&quot;&gt;&lt;/div&gt;
@@ -1337,7 +1337,7 @@ main.merged .chh.in .band{padding:10px 14px}
               &lt;/span&gt;
             &lt;/div&gt;
             &lt;p class=&quot;text-[11px] text-slate-600 mt-0.5&quot;&gt;
-              Defaults to &lt;strong&gt;GS1 Registry&lt;/strong&gt; for &lt;strong&gt;10 items&lt;/strong&gt; (the Amazon test: about 10 best sellers; the store has 377 published) using GS1 Canada tiers, with instant switching to &lt;strong&gt;GTIN Exemption ($0)&lt;/strong&gt;, &lt;strong&gt;Custom Annual Cost&lt;/strong&gt;, and optional &lt;strong&gt;Per-Unit UPC Sticker/Label Cost&lt;/strong&gt;.
+              Defaults to &lt;strong&gt;the maker’s barcodes ($0)&lt;/strong&gt;, because you resell other makers’ sets: list each one against its existing Amazon listing with the barcode on its box, or use a GTIN exemption if it has none. GS1 tiers below apply only to a product under your own brand (10 items = Basic $157.50/yr) using GS1 Canada tiers, with instant switching to &lt;strong&gt;GTIN Exemption ($0)&lt;/strong&gt;, &lt;strong&gt;Custom Annual Cost&lt;/strong&gt;, and optional &lt;strong&gt;Per-Unit UPC Sticker/Label Cost&lt;/strong&gt;.
             &lt;/p&gt;
           &lt;/div&gt;
 
@@ -1356,7 +1356,7 @@ main.merged .chh.in .band{padding:10px 14px}
               onclick=&quot;setUpcMode(&#x27;exempt&#x27;)&quot;
               class=&quot;px-2.5 py-1.5 rounded-[10px] text-xs font-semibold cursor-pointer text-slate-700 hover:text-slate-900&quot;
             &gt;
-              GTIN Exemption ($0)
+              Maker’s barcode / exemption ($0)
             &lt;/button&gt;
             &lt;button
               type=&quot;button&quot;
@@ -2235,7 +2235,7 @@ main.merged .chh.in .band{padding:10px 14px}
       markupPct: 300,
       shippingCharged: 12.85,
       referralAdjPct: 0,
-      organicPerAdOrder: 0.5,
+      organicPerAdOrder: 0.25,
       adRamp: false,
       courierCost: 11.50,
       packagingCost: 1.35,
@@ -2259,7 +2259,7 @@ main.merged .chh.in .band{padding:10px 14px}
       amazonSharePct: 0,
       gatewayPct: 2.8,
       gatewayFixed: 0.30,
-      upcMode: &#x27;gs1&#x27;,
+      upcMode: &#x27;exempt&#x27;,
       upcCount: 10,
       gs1TierOverride: &#x27;auto&#x27;,
       upcCustomAnnualCost: 945.00,
@@ -2278,7 +2278,7 @@ main.merged .chh.in .band{padding:10px 14px}
         { id: &#x27;bookkeeping&#x27;, name: &#x27;Bookkeeping Software&#x27;, amount: 15.00, enabled: false, why: &#x27;Tracks storefront &amp; marketplace payouts, FlagShip shipping, GST ITCs, and partner splits.&#x27; },
         { id: &#x27;backups_cdn&#x27;, name: &#x27;Backups, CDN &amp; Misc&#x27;, amount: 5.00, enabled: true, why: &#x27;Covers 3-2-1 off-site backup storage and CDN/misc site overhead.&#x27; },
         { id: &#x27;liability_ins&#x27;, name: &#x27;Commercial Liability Ins.*&#x27;, amount: 45.00, enabled: false, why: &#x27;* Off by default. Without it, an injury claim (small bricks are a choking hazard) is paid out of your own pocket. Amazon.com makes sellers carry $1M product liability cover within 30 days of passing $10,000 in sales in a month (The Hartford, citing Amazon\&#x27;s agreement); Amazon.ca had no published rule (AMZ Prep), so check your Seller Agreement. About $45/mo when you turn it on (estimate).&#x27; },
-        { id: &#x27;tm_amort&#x27;, name: &#x27;CIPO Trademark Amortization&#x27;, amount: 39.85, enabled: true, why: &#x27;$478.15 CAD CIPO trademark filing (2025 fee) amortized over 12 months.&#x27; },
+        { id: &#x27;tm_amort&#x27;, name: &#x27;CIPO Trademark Amortization&#x27;, amount: 39.85, enabled: false, why: &#x27;Off: you resell other makers’ sets, and Amazon Brand Registry needs your own brand name or logo permanently on the product or packaging. A trademark on your store name ($478.15 CIPO filing) protects the store, not your Amazon listings, so it is not an Amazon cost.&#x27; },
         { id: &#x27;cs_share&#x27;, name: &#x27;Shared Customer Service Share&#x27;, amount: 0.00, enabled: false, why: &#x27;Off at $0 baseline; toggle on to allocate shared $25/hr CS support hours.&#x27; }
       ],
       completedActions: safeReadCompletedActions()
@@ -2297,7 +2297,7 @@ main.merged .chh.in .band{padding:10px 14px}
 
     const RECOMMENDED_ACTIONS = [
       { id: &#x27;act_flagship&#x27;, title: &#x27;Configure FlagShip Canadian courier presets &amp; box dimensions&#x27;, detail: &#x27;Lock in discounted parcel rates (~$11.50) and pre-set carton sizes for building block sets.&#x27; },
-      { id: &#x27;act_gs1_upc&#x27;, title: &#x27;Buy GS1 Canada barcodes for the 10 test items (Basic, $157.50/yr)&#x27;, detail: &#x27;Enough for a 10-set Amazon test. Move to Limited (100) or Advanced (377+) only once the test pays; or check GTIN exemption where eligible.&#x27; },
+      { id: &#x27;act_gs1_upc&#x27;, title: &#x27;Find the barcode on each of the 10 test sets and match it to the existing Amazon listing&#x27;, detail: &#x27;Search Amazon.ca by the barcode or set name and add your offer to that listing. If a set has no barcode and no listing, apply for a GTIN exemption (product name plus photos of every side and the packaging). Some brands may need approval or supplier invoices before you can list.&#x27; },
       { id: &#x27;act_spapi&#x27;, title: &#x27;Connect WooCommerce ↔ Amazon SP-API with low-stock buffer&#x27;, detail: &#x27;Keep a 2–3 unit safety buffer so simultaneous orders never trigger pre-fulfillment cancellations (&gt;2.5%).&#x27; },
       { id: &#x27;act_fbm_metrics&#x27;, title: &#x27;Maintain FBM Buy Box guardrails (ODR &lt; 1%, VTR &gt; 95%, LSR &lt; 4%)&#x27;, detail: &#x27;Upload valid carrier tracking on every FlagShip dispatch within your handling window.&#x27; },
       { id: &#x27;act_landed_price&#x27;, title: &#x27;Keep the Amazon landed price the same as your store ($60.00 + $12.85 shipping = $72.85)&#x27;, detail: &#x27;Amazon\&#x27;s Fair Pricing Policy can suppress the Featured Offer when a price is significantly higher than recent prices on or off Amazon; without the Featured Offer, Sponsored Products stop serving.&#x27; },
@@ -2312,15 +2312,15 @@ main.merged .chh.in .band{padding:10px 14px}
       baseline: {
         label: &#x27;Baseline ($100 Ads)&#x27;,
         badgeClass: &#x27;bg-amber-100 text-amber-900&#x27;,
-        title: &#x27;Starter FBM Baseline ($100/mo Ads • 100% FBM You Ship / 0% FBA • 10 GS1 Items)&#x27;,
+        title: &#x27;Starter FBM Baseline ($100/mo Ads • 100% FBM You Ship / 0% FBA • Maker’s Barcodes)&#x27;,
         description: &#x27;Balanced starter setup on $15.00 COGS with 300% markup ($60.00 item price + $12.85 shipping), $100.00/mo ad spend, 100% FBM (you pick, pack &amp; ship via FlagShip) / 0% FBA (Amazon ships), GS1 Registry for 377 published items ($78.75/mo), and healthy FBM Featured Offer metrics.&#x27;,
         rationales: [
           { k: &#x27;300% Markup ($60.00)&#x27;, v: &#x27;75.0% gross margin on item price before shipping, gateway fees, and ads.&#x27; },
           { k: &#x27;$100.00/mo Ads&#x27;, v: &#x27;~87 clicks @ $1.15 CPC × 6.0% CVR ≈ 5.2 ad orders; organic orders are earned later (0.5 per earlier ad order, estimate).&#x27; },
           { k: &#x27;100% FBM / 0% FBA&#x27;, v: &#x27;You pick, pack &amp; ship via FlagShip (100% FBM); $0 FBA unit or warehouse storage fees.&#x27; },
-          { k: &#x27;10 GS1 Items ($13.13/mo)&#x27;, v: &#x27;GS1 Canada Basic tier ($157.50/yr ÷ 12) for a 10-set Amazon test; all 377 published items would need Advanced ($945/yr). Healthy FBM Buy Box metrics.&#x27; }
+          { k: &#x27;Maker’s barcodes ($0/mo)&#x27;, v: &#x27;You resell other makers’ sets, so each is listed with the barcode on its box against the existing listing (GTIN exemption if none). Own GS1 codes only for an own-brand product. Healthy FBM Buy Box metrics.&#x27; }
         ],
-        partnershipNote: &#x27;Baseline keeps trademarked brand protection active at 100% FBM (you ship) / 0% FBA with GS1 coverage for the 10 test items so partners retain shipping control and catalog integrity.&#x27;
+        partnershipNote: &#x27;Baseline keeps trademarked brand protection active at 100% FBM (you ship) / 0% FBA listed with the makers’ barcodes so partners retain shipping control and catalog integrity.&#x27;
       },
       max_margin: {
         label: &#x27;Max Margin (Realistic)&#x27;,
@@ -2581,7 +2581,7 @@ main.merged .chh.in .band{padding:10px 14px}
       if (upcMode === &#x27;exempt&#x27;) {
         annualFee = 0;
         activationFee = 0;
-        modeLabel = &#x27;GTIN Exemption ($0)&#x27;;
+        modeLabel = &#x27;Maker’s barcode or GTIN exemption ($0)&#x27;;
       } else if (upcMode === &#x27;custom&#x27;) {
         annualFee = Math.max(0, Number(state.upcCustomAnnualCost) || 0);
         activationFee = state.includeActivationAmort ? Math.max(0, tierInfo.activationFee) : 0;
@@ -2616,7 +2616,7 @@ main.merged .chh.in .band{padding:10px 14px}
     const AMZ_REF = 72.85;            // demand is measured against the $60 + $12.85 buyer total every benchmark assumes
     const AMZ_PF_MIN = 0.67, AMZ_PF_MAX = 1.5; // price factor capped: the elasticity is measured near today&#x27;s price
     const AMZ_SAT_FROM = 200, AMZ_SAT_STEP = 0.10; // CPC +10% per doubling of spend above $200/mo (estimate: limited keyword volume)
-    const AMZ_K_DEF = 0.5;            // organic orders earned next month per ad order (estimate; evidence is mixed)
+    const AMZ_K_DEF = 0.25;            // organic orders earned next month per ad order (estimate; evidence is mixed)
     function computeModel(overrideAdSpend) {
       const adSpend = overrideAdSpend !== undefined ? Math.max(0, overrideAdSpend) : Math.max(0, state.monthlyAdSpend);
       const cogs = Math.max(0.01, state.unitCogs);
@@ -3499,7 +3499,7 @@ main.merged .chh.in .band{padding:10px 14px}
       renderFixedStackGrid();
       renderRecommendedActions();
       renderAll();
-      showStatusBannerAuto(&#x27;Reset to defaults: 100% FBM (you ship) / 0% FBA, 10 GS1 items ($13.13/mo), $15 COGS, 300% markup ($60), $100/mo ads.&#x27;, 4000);
+      showStatusBannerAuto(&#x27;Reset to defaults: 100% FBM (you ship) / 0% FBA, maker’s barcodes ($0), $15 COGS, 300% markup ($60), $100/mo ads.&#x27;, 4000);
     }
 
     function renderFixedStackGrid() {
@@ -3758,7 +3758,7 @@ main.merged .chh.in .band{padding:10px 14px}
       document.getElementById(&#x27;headerChannelBadge&#x27;).textContent = `${fbmPct}% FBM (You Ship) / ${fbaPct}% FBA`;
       document.getElementById(&#x27;headerUpcBadge&#x27;).textContent =
         u.upcMode === &#x27;exempt&#x27;
-          ? `GTIN Exempt: ${u.upcCount} Items ($0/mo)`
+          ? `Maker’s barcodes: ${u.upcCount} Items ($0/mo)`
           : `${u.upcMode === &#x27;custom&#x27; ? &#x27;Custom UPC&#x27; : &#x27;GS1&#x27;}: ${u.upcCount} Items (${formatCAD(u.upcMonthlyCost)}/mo)`;
 
       const btnTm = document.getElementById(&#x27;btnModeTrademark&#x27;);
@@ -3949,7 +3949,7 @@ main.merged .chh.in .band{padding:10px 14px}
             : `${u.tierInfo.label}`;
 
       document.getElementById(&#x27;dispGs1TierDetail&#x27;).textContent = u.upcMode === &#x27;exempt&#x27;
-        ? &#x27;GTIN Exemption active: $0.00/yr registry fee (qualifying exempt/unbranded listings).&#x27;
+        ? &#x27;No barcode fee: you list other makers’ sets with the barcode on their box (matching the existing Amazon listing), or apply for a GTIN exemption for sets with no barcode. Buy your own GS1 codes only for a product sold under your own brand.&#x27;
         : u.tierInfo.activationFee &gt; 0
           ? `${u.tierInfo.label}: ${formatCAD(u.tierInfo.annualFee)}/yr + ${formatCAD(u.tierInfo.activationFee)} one-time activation (${u.tierInfo.coversCount ? &#x27;covers count&#x27; : &#x27;exceeds tier cap&#x27;}).`
           : `${u.tierInfo.label}: ${formatCAD(u.tierInfo.annualFee)}/yr (${u.tierInfo.coversCount ? `covers up to ${u.tierInfo.capacity}` : `exceeds ${u.tierInfo.capacity} cap`}).`;
@@ -3963,7 +3963,7 @@ main.merged .chh.in .band{padding:10px 14px}
 
       const upcBadge = document.getElementById(&#x27;dispUpcMonthlyBadge&#x27;);
       if (u.upcMode === &#x27;exempt&#x27;) {
-        upcBadge.textContent = &#x27;GTIN Exempt ($0.00/mo)&#x27;;
+        upcBadge.textContent = &#x27;Maker’s barcodes ($0.00/mo)&#x27;;
         upcBadge.className = &#x27;px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-700 text-white tabular-nums&#x27;;
       } else {
         upcBadge.textContent = `${formatCAD(u.upcMonthlyCost)}/mo (${formatCAD(u.annualFee)}/yr)`;
@@ -4470,6 +4470,7 @@ main.merged .chh.in .band{padding:10px 14px}
       var snap = { schema: SCHEMA, savedAt: new Date().toISOString() };
       if (typeof activePreset !== &#x27;undefined&#x27;) snap.preset = activePreset;
       snap.state = JSON.parse(JSON.stringify(state));
+      try { snap.base = JSON.parse(JSON.stringify(DEFAULT_STATE)); } catch (e) {}
       if (typeof fbmHealth !== &#x27;undefined&#x27;) snap.fbmHealth = JSON.parse(JSON.stringify(fbmHealth));
       return snap;
     }
@@ -4494,7 +4495,9 @@ main.merged .chh.in .band{padding:10px 14px}
             snap.state.referralAdjPct = (snap.state.referralUpliftPct / 100) * (100 / 0.85 - 100);
             delete snap.state.referralUpliftPct;
           }
+          var mig = safe(function () { return migrateDefaults(snap.state, snap.base); }) || { moved: [], kept: [] };
           deepOverlay(state, snap.state);
+          if (mig.moved.length) setTimeout(function () { status(&#x27;Defaults updated: &#x27; + mig.moved.join(&#x27;, &#x27;) + (mig.kept.length ? &#x27;. Your own values kept: &#x27; + mig.kept.join(&#x27;, &#x27;) : &#x27;&#x27;) + &#x27;.&#x27;); }, 50);
         }
         if (snap.fbmHealth &amp;&amp; typeof fbmHealth !== &#x27;undefined&#x27;) deepOverlay(fbmHealth, snap.fbmHealth);
         if (snap.preset &amp;&amp; typeof activePreset !== &#x27;undefined&#x27;) activePreset = snap.preset;
@@ -4502,6 +4505,34 @@ main.merged .chh.in .band{padding:10px 14px}
       });
       setTimeout(function () { restoring = false; }, 200);
       return true;
+    }
+
+    /* A save holds a full copy of the defaults it was made under. Values still equal to those old defaults move to today&#x27;s
+       defaults; values the person changed are kept. Saves from before this (no copy of defaults) use the known older defaults. */
+    var LEGACY = { monthlyAdSpend: [50], upcCount: [377, 10], upcMode: [&#x27;gs1&#x27;], organicPerAdOrder: [0.5] };
+    var LEGACY_FX = { tm_amort: { enabled: [true] }, liability_ins: { enabled: [true] } };
+    var NAMES = { monthlyAdSpend: &#x27;ad spend&#x27;, upcCount: &#x27;barcode count&#x27;, upcMode: &#x27;barcodes&#x27;, organicPerAdOrder: &#x27;unpaid sales per ad sale&#x27; };
+    function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+    function migrateDefaults(sv, base) {
+      var D = DEFAULT_STATE, moved = [], kept = [];
+      Object.keys(D).forEach(function (k) {
+        if (k === &#x27;fixedItems&#x27; || !(k in sv)) return;
+        var wasDef = base ? (k in base &amp;&amp; same(sv[k], base[k])) : (LEGACY[k] &amp;&amp; LEGACY[k].some(function (v) { return same(v, sv[k]); }));
+        if (wasDef &amp;&amp; !same(sv[k], D[k])) { sv[k] = JSON.parse(JSON.stringify(D[k])); moved.push(NAMES[k] || k); }
+      });
+      if (Array.isArray(sv.fixedItems) &amp;&amp; Array.isArray(D.fixedItems)) {
+        sv.fixedItems.forEach(function (it) {
+          var d = D.fixedItems.filter(function (x) { return x.id === it.id; })[0]; if (!d) return;
+          var b = base &amp;&amp; Array.isArray(base.fixedItems) ? base.fixedItems.filter(function (x) { return x.id === it.id; })[0] : null;
+          [&#x27;enabled&#x27;, &#x27;amount&#x27;, &#x27;name&#x27;, &#x27;why&#x27;].forEach(function (f) {
+            var wasDef = b ? same(it[f], b[f]) : (f === &#x27;name&#x27; || f === &#x27;why&#x27; || (LEGACY_FX[it.id] &amp;&amp; LEGACY_FX[it.id][f] &amp;&amp; LEGACY_FX[it.id][f].some(function (v) { return same(v, it[f]); })));
+            if (wasDef &amp;&amp; !same(it[f], d[f])) { it[f] = d[f]; if (f === &#x27;enabled&#x27; || f === &#x27;amount&#x27;) moved.push(d.name.replace(/\*$/, &#x27;&#x27;) + (f === &#x27;enabled&#x27; ? (d.enabled ? &#x27; on&#x27; : &#x27; off&#x27;) : &#x27; amount&#x27;)); }
+          });
+        });
+      }
+      try { (typeof RESETTABLE_FIELDS !== &#x27;undefined&#x27; ? RESETTABLE_FIELDS : []).forEach(function (r) { if (r.key in sv &amp;&amp; !same(sv[r.key], D[r.key])) kept.push(r.label); }); } catch (e) {}
+      if (!same(sv.monthlyAdSpend, D.monthlyAdSpend) &amp;&amp; kept.indexOf(&#x27;ad spend&#x27;) &lt; 0 &amp;&amp; !kept.some(function (x) { return /ad/i.test(x); })) kept.push(&#x27;ad spend $&#x27; + sv.monthlyAdSpend);
+      return { moved: moved, kept: kept };
     }
 
     function fallbackCopy(text) {
@@ -4672,7 +4703,7 @@ const AMZ_GROWTH_DEF=+(Math.pow(1.08,1/12)*100-100).toFixed(2);
  &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-3 gap-2.5&quot;&gt;
   &lt;label class=&quot;block&quot;&gt;&lt;span class=&quot;text-xs font-semibold text-slate-800&quot;&gt;Organic orders earned per earlier ad order&lt;/span&gt;
    &lt;input type=&quot;number&quot; id=&quot;bbtK&quot; step=&quot;0.1&quot; min=&quot;0&quot; max=&quot;3&quot; class=&quot;mt-1 w-full px-2.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500&quot;&gt;
-   &lt;span class=&quot;block text-[11px] text-slate-600 mt-1&quot;&gt;&lt;span class=&quot;why-chip&quot;&gt;Why&lt;/span&gt;Estimate. A new listing has no organic sales; Amazon ranks partly on sales, so ad sales can lift organic sales the next month. The evidence is mixed: a split-test series found no link between exact-match ad sales and organic rank in 2 of 3 cases, and about half of sponsored results never appear in the first three organic pages (&lt;a class=&quot;text-amber-800 underline&quot; href=&quot;https://zbdgrowth.com/ranking/ppc-and-organic-rank/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;summary&lt;/a&gt;; &lt;a class=&quot;text-amber-800 underline&quot; href=&quot;https://arxiv.org/pdf/2407.19099v1&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;arXiv 2407.19099&lt;/a&gt;). 0.5 is a cautious middle; set 0 for none.&lt;/span&gt;&lt;/label&gt;
+   &lt;span class=&quot;block text-[11px] text-slate-600 mt-1&quot;&gt;&lt;span class=&quot;why-chip&quot;&gt;Why&lt;/span&gt;Estimate. A new listing has no organic sales; Amazon ranks partly on sales, so ad sales can lift organic sales the next month. The evidence is mixed: a split-test series found no link between exact-match ad sales and organic rank in 2 of 3 cases, and about half of sponsored results never appear in the first three organic pages (&lt;a class=&quot;text-amber-800 underline&quot; href=&quot;https://zbdgrowth.com/ranking/ppc-and-organic-rank/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;summary&lt;/a&gt;; &lt;a class=&quot;text-amber-800 underline&quot; href=&quot;https://arxiv.org/pdf/2407.19099v1&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;arXiv 2407.19099&lt;/a&gt;). 0.25 because you resell other makers’ sets on shared listings: a better rank lifts the listing, but its unpaid sales are split with the other sellers on it. Set 0 for none.&lt;/span&gt;&lt;/label&gt;
   &lt;label class=&quot;block&quot;&gt;&lt;span class=&quot;text-xs font-semibold text-slate-800&quot;&gt;Growth of organic orders you already have (% a month)&lt;/span&gt;
    &lt;input type=&quot;number&quot; id=&quot;bbtG&quot; step=&quot;0.05&quot; min=&quot;0&quot; max=&quot;20&quot; class=&quot;mt-1 w-full px-2.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500&quot;&gt;
    &lt;span class=&quot;block text-[11px] text-slate-600 mt-1&quot;&gt;&lt;span class=&quot;why-chip&quot;&gt;Why&lt;/span&gt;Applies only to organic orders typed in section 2 (0 for a new listing). Sourced: Amazon’s International segment sales grew 8% a year excluding currency (Amazon Q3 2026 results) = 0.64% a month. Statistics Canada shows Canadian e-commerce down 3.5% a year (Oct 2025), so set 0 for a cautious case.&lt;/span&gt;&lt;/label&gt;
@@ -4700,8 +4731,8 @@ function amzLowDraw(){if(AMZ_FREE===undefined)AMZ_FREE=(()=&gt;{try{const v=pars
  box.innerHTML=`&lt;p class=&quot;font-bold text-slate-900&quot;&gt;What listing on Amazon gets you with no ads or small ads&lt;/p&gt;
  &lt;div style=&quot;overflow-x:auto&quot;&gt;&lt;table style=&quot;width:100%;border-collapse:collapse;margin-top:6px&quot;&gt;&lt;thead&gt;&lt;tr class=&quot;text-slate-500 text-[11px]&quot;&gt;&lt;th style=&quot;text-align:left;padding:3px 4px&quot;&gt;Plan&lt;/th&gt;&lt;th style=&quot;text-align:right;padding:3px 4px&quot;&gt;Sales a month*&lt;/th&gt;&lt;th style=&quot;text-align:right;padding:3px 4px&quot;&gt;Net a month*&lt;/th&gt;&lt;th style=&quot;text-align:right;padding:3px 4px&quot;&gt;First 12 months&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${R.map(([l,r])=&gt;`&lt;tr style=&quot;border-top:1px solid #e2e8f0&quot;&gt;&lt;td style=&quot;padding:4px&quot;&gt;${l}&lt;/td&gt;&lt;td style=&quot;text-align:right;padding:4px;white-space:nowrap&quot;&gt;${n(r.m6.orders)}&lt;/td&gt;&lt;td style=&quot;text-align:right;padding:4px;white-space:nowrap;font-weight:700;color:${r.m6.net&lt;0?&#x27;#be123c&#x27;:&#x27;#047857&#x27;}&quot;&gt;${f(r.m6.net)}&lt;/td&gt;&lt;td style=&quot;text-align:right;padding:4px;white-space:nowrap;font-weight:700;color:${r.yr&lt;0?&#x27;#be123c&#x27;:&#x27;#047857&#x27;}&quot;&gt;${f(r.yr)}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)}&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
  &lt;label class=&quot;flex items-center gap-2 mt-2 text-[12px]&quot;&gt;&lt;span&gt;Your guess, unpaid sales a month:&lt;/span&gt;&lt;input id=&quot;amzFree&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;0.5&quot; value=&quot;${AMZ_FREE}&quot; class=&quot;w-20 px-2 py-1 text-xs font-bold bg-white border border-slate-300 rounded-lg tabular-nums&quot;&gt;&lt;/label&gt;
- &lt;p class=&quot;mt-2&quot;&gt;&lt;b&gt;In short:&lt;/b&gt; with no ads, Amazon costs you its bills (${f(z.fx)} a month at the current fixed stack) and pays only for sales that come on their own. (That includes the store’s own hosting and domain, which every channel shares.) Each sale leaves about ${f(z.c)}, so you need about &lt;b&gt;${n(be)} sales a month without ads&lt;/b&gt; to break even. Nobody can promise those for a new listing: it has no sales history or reviews and usually sits deep in search, which is why the calculator counts 0 until you enter your own guess. Small ads buy a few sales a month (about ${f(R[2][1].m6.ad/Math.max(0.01,R[2][1].m6.adOrders))} each, an estimate) and each ad sale lifts later unpaid sales a little (0.5 the next month, an estimate): ${R[2][1].m6.net&gt;=0?&#x27;$50 a month already pays its way&#x27;:`$50 a month still loses ${f(-R[2][1].m6.net)} a month`}, and ${R[3][1].m6.net&gt;=0?`$100 a month comes out ahead at ${f(R[3][1].m6.net)} a month`:`$100 a month still loses ${f(-R[3][1].m6.net)} a month`}. ${beAd==null?&#x27; No budget up to $800 a month breaks even at these settings.&#x27;:beAd===0?&#x27;&#x27;:` By the model, ads break even at about &lt;b&gt;${f(beAd)} a month&lt;/b&gt; once they settle.`} Those ad figures are estimates until the test shows your real cost per sale.&lt;/p&gt;${B&gt;0?`&lt;p class=&quot;mt-2 rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1.5&quot;&gt;&lt;b&gt;Pass mark for the test:&lt;/b&gt; at your ${f(B)} a month, Amazon pays its way if each ad sale costs under about &lt;b&gt;${f(beCpa)}&lt;/b&gt; (Seller Central: ad spend ÷ ad orders), counting the ${kk} unpaid sale each one brings the next month. The model guesses ${f(estCpa)}. Above ${f(beCpa)}, lower the budget or stop.&lt;/p&gt;`:&#x27;&#x27;}
- &lt;p class=&quot;mt-1 text-[11px] text-slate-600&quot;&gt;* Month 6, once the ads have settled. To see the cheapest version, turn off the trademark (it protects the brand on every channel) and the sync plugin (not needed for 10 listings) in the fixed stack. The Individual selling plan ($1.49 a sale, no monthly fee) would cut bills further, but Amazon does not clearly say its listings get the Add to Cart button, so treat it as a risk. Same settings as this page otherwise (price, shipping, FBM/FBA).&lt;/p&gt;`;
+ &lt;p class=&quot;mt-2&quot;&gt;&lt;b&gt;In short:&lt;/b&gt; with no ads, Amazon costs you its bills (${f(z.fx)} a month at the current fixed stack) and pays only for sales that come on their own. (That includes the store’s own hosting and domain, which every channel shares.) Each sale leaves about ${f(z.c)}, so you need about &lt;b&gt;${n(be)} sales a month without ads&lt;/b&gt; to break even. Nobody can promise those for a new listing: it has no sales history or reviews and usually sits deep in search, which is why the calculator counts 0 until you enter your own guess. Small ads buy a few sales a month (about ${f(R[2][1].m6.ad/Math.max(0.01,R[2][1].m6.adOrders))} each, an estimate) and each ad sale lifts later unpaid sales a little (${kk} the next month, an estimate): ${R[2][1].m6.net&gt;=0?&#x27;$50 a month already pays its way&#x27;:`$50 a month still loses ${f(-R[2][1].m6.net)} a month`}, and ${R[3][1].m6.net&gt;=0?`$100 a month comes out ahead at ${f(R[3][1].m6.net)} a month`:`$100 a month still loses ${f(-R[3][1].m6.net)} a month`}. ${beAd==null?&#x27; No budget up to $800 a month breaks even at these settings.&#x27;:beAd===0?&#x27;&#x27;:` By the model, ads break even at about &lt;b&gt;${f(beAd)} a month&lt;/b&gt; once they settle.`} Those ad figures are estimates until the test shows your real cost per sale.&lt;/p&gt;${B&gt;0?`&lt;p class=&quot;mt-2 rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1.5&quot;&gt;&lt;b&gt;Pass mark for the test:&lt;/b&gt; at your ${f(B)} a month, Amazon pays its way if each ad sale costs under about &lt;b&gt;${f(beCpa)}&lt;/b&gt; (Seller Central: ad spend ÷ ad orders), counting the ${kk} unpaid sale each one brings the next month. The model guesses ${f(estCpa)}. Above ${f(beCpa)}, lower the budget or stop.&lt;/p&gt;`:&#x27;&#x27;}
+ &lt;p class=&quot;mt-1 text-[11px] text-slate-600&quot;&gt;* Month 6, once the ads have settled. To see a cheaper version, turn off the sync plugin in the fixed stack (not needed for 10 listings). The Individual selling plan ($1.49 a sale, no monthly fee) would cut bills further, but Amazon does not clearly say its listings get the Add to Cart button, so treat it as a risk. Same settings as this page otherwise (price, shipping, FBM/FBA).&lt;/p&gt;`;
  const i=document.getElementById(&#x27;amzFree&#x27;);i.oninput=()=&gt;{const v=parseFloat(i.value);if(!Number.isFinite(v)||v&lt;0)return;AMZ_FREE=Math.min(100,v);try{localStorage.setItem(&#x27;bbt-amz-free&#x27;,String(AMZ_FREE))}catch(e){}const a=document.activeElement;i.blur();amzLowDraw();const j=document.getElementById(&#x27;amzFree&#x27;);j.focus();try{j.setSelectionRange(j.value.length,j.value.length)}catch(e){}}}
 /* Amazon pricing check: flags prices that could make Amazon a problem.
    Fair Pricing Policy: a price &quot;significantly higher than recent prices offered on or off Amazon&quot; harms customer trust; no public threshold. */
@@ -6997,6 +7028,7 @@ a{color:#047857}
   &lt;button type=&quot;button&quot; class=&quot;p&quot; data-p=&quot;writer&quot;&gt;Faster, with a writer&lt;/button&gt;
   &lt;button type=&quot;button&quot; class=&quot;p&quot; id=&quot;undo&quot;&gt;Undo&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;p&quot; id=&quot;reset&quot;&gt;Reset&lt;/button&gt;
  &lt;/div&gt;
+ &lt;p class=&quot;small&quot; id=&quot;migNote&quot; hidden style=&quot;margin:6px 0 0;padding:6px 10px;border:1px solid #a7f3d0;background:#ecfdf5;border-radius:10px&quot;&gt;&lt;/p&gt;
  &lt;div class=&quot;kpis&quot; id=&quot;kpis&quot;&gt;&lt;/div&gt;
  &lt;p class=&quot;small&quot; id=&quot;presetWhy&quot;&gt;&lt;/p&gt;
 &lt;/header&gt;
@@ -7071,9 +7103,14 @@ const DEF={preset:&#x27;diy&#x27;,cogs:15,markup:300,courier:11.5,box:1.35,ship:
 const PRE={none:{pages:0,cpp:0},diy:{pages:8,cpp:0},writer:{pages:16,cpp:50}};
 const PREWHY={none:&#x27;No SEO: shows what the website does on its own (the visits you already get, if entered).&#x27;,diy:&#x27;DIY SEO: you write two pages a week yourself. Costs nothing but your time; most pages never rank, so it builds slowly.&#x27;,writer:&#x27;Faster, with a writer: 16 pages a month at $50 a page (estimate). Twice the pages, so twice the ranking pages, but the cost starts in month 1 and the visits only arrive after about 4 months.&#x27;};
 const CHK=[[&#x27;Show the shipping cost on product pages&#x27;,&#x27;Buyers who only see shipping at checkout leave; show $12.85 (or a free-shipping threshold) up front.&#x27;],[&#x27;Add shipping, returns and privacy pages&#x27;,&#x27;Trust pages buyers and Google both look for.&#x27;],[&#x27;Collect reviews on product pages&#x27;,&#x27;Reviews lift conversion and can show as stars in search results.&#x27;],[&#x27;Age-grade every set, listing and page (3+, small-parts warning)&#x27;,&#x27;Small bricks are a choking hazard; label 3+ everywhere.&#x27;],[&#x27;Set up Google Search Console and submit the sitemap&#x27;,&#x27;Free; shows real clicks per page, which replace the estimates here.&#x27;],[&#x27;Merge the duplicated categories&#x27;,&#x27;About 50 categories in duplicated pairs split the same search between two pages.&#x27;],[&#x27;Publish two collection or guide pages a week&#x27;,&#x27;Target small, specific searches first (set themes, piece counts, teen and adult builders).&#x27;],[&#x27;Set up a Google Business Profile for the market stall&#x27;,&#x27;Local searches can find the weekend store.&#x27;]];
+/* Saves keep a copy of the defaults they were made under; values still equal to those move to today&#x27;s defaults, edits are kept. Older saves use the known older defaults. */
+var WEB_LEGACY={rep:[0]},WEB_NAMES={rep:&#x27;repeat orders&#x27;,grow:&#x27;visit growth per page&#x27;,pages:&#x27;pages a month&#x27;,vpp:&#x27;visits per page&#x27;,cvr:&#x27;conversion&#x27;,rank:&#x27;pages that rank&#x27;,lag:&#x27;months to rank&#x27;,cpp:&#x27;cost per page&#x27;,base:&#x27;existing visits&#x27;};var MIG=null;
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||&#x27;null&#x27;);if(o&amp;&amp;typeof o===&#x27;object&#x27;){const base=o.__base,moved=[],kept=[];
+  for(const k in DEF){if(k===&#x27;fixed&#x27;||k===&#x27;chk&#x27;||k===&#x27;__base&#x27;||!(k in o))continue;const was=base?(k in base&amp;&amp;JSON.stringify(o[k])===JSON.stringify(base[k])):(WEB_LEGACY[k]||[]).some(v=&gt;v===o[k]);if(was&amp;&amp;JSON.stringify(o[k])!==JSON.stringify(DEF[k])){o[k]=DEF[k];moved.push(WEB_NAMES[k]||k)}else if(WEB_NAMES[k]&amp;&amp;JSON.stringify(o[k])!==JSON.stringify(DEF[k]))kept.push(WEB_NAMES[k])}
+  if(Array.isArray(o.fixed)){for(const it of o.fixed){const d=DEF.fixed.find(x=&gt;x.id===it.id),b=base&amp;&amp;Array.isArray(base.fixed)?base.fixed.find(x=&gt;x.id===it.id):null;if(!d)continue;for(const f of [&#x27;on&#x27;,&#x27;amt&#x27;,&#x27;name&#x27;,&#x27;why&#x27;]){const was=b?JSON.stringify(it[f])===JSON.stringify(b[f]):(f===&#x27;name&#x27;||f===&#x27;why&#x27;);if(was&amp;&amp;JSON.stringify(it[f])!==JSON.stringify(d[f])){it[f]=d[f];if(f===&#x27;on&#x27;||f===&#x27;amt&#x27;)moved.push(d.name)}}}}
+  delete o.__base;if(moved.length)MIG={moved,kept};return {...JSON.parse(JSON.stringify(DEF)),...o}}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({...S,__base:DEF}))}catch(e){}}
 let S=load(),U=[];
-function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||&#x27;null&#x27;);if(o&amp;&amp;typeof o===&#x27;object&#x27;)return {...JSON.parse(JSON.stringify(DEF)),...o}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function snap(){const j=JSON.stringify(S);if(U[U.length-1]!==j){U.push(j);if(U.length&gt;40)U.shift()}}
 const $=id=&gt;document.getElementById(id);
 const c2=v=&gt;(v&lt;0?&#x27;−&#x27;:&#x27;&#x27;)+&#x27;$&#x27;+Math.abs(v).toLocaleString(&#x27;en-CA&#x27;,{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -7098,7 +7135,8 @@ const INP={in_cogs:&#x27;cogs&#x27;,in_markup:&#x27;markup&#x27;,in_courier:&#x2
 for(const id in INP){const el=$(id);el.addEventListener(&#x27;focus&#x27;,snap);el.addEventListener(&#x27;input&#x27;,()=&gt;{const v=parseFloat(el.value);if(!Number.isFinite(v)||v&lt;0)return;S[INP[id]]=v;if([&#x27;pages&#x27;,&#x27;cpp&#x27;].includes(INP[id]))S.preset=&#x27;custom&#x27;;render()})}
 $(&#x27;presets&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{const b=e.target.closest(&#x27;[data-p]&#x27;);if(!b)return;snap();Object.assign(S,PRE[b.dataset.p]);S.preset=b.dataset.p;render()});
 $(&#x27;undo&#x27;).onclick=()=&gt;{BBT_CHANNEL.undo()};$(&#x27;reset&#x27;).onclick=()=&gt;{BBT_CHANNEL.reset()};
-function render(){const u=unit(),q=months(12),Q3=q.slice(0,3),Y=q.reduce((a,m)=&gt;({net:a.net+m.net,rev:a.rev+m.revenue,o:a.o+m.orders}),{net:0,rev:0,o:0});
+function render(){if(MIG){const m=$(&#x27;migNote&#x27;);if(m){m.hidden=false;m.textContent=&#x27;Defaults updated: &#x27;+MIG.moved.join(&#x27;, &#x27;)+(MIG.kept.length?&#x27;. Your own values kept: &#x27;+MIG.kept.join(&#x27;, &#x27;):&#x27;&#x27;)+&#x27;.&#x27;}MIG=null}
+const u=unit(),q=months(12),Q3=q.slice(0,3),Y=q.reduce((a,m)=&gt;({net:a.net+m.net,rev:a.rev+m.revenue,o:a.o+m.orders}),{net:0,rev:0,o:0});
  for(const id in INP){const el=$(id);if(document.activeElement!==el)el.value=S[INP[id]]}
  document.querySelectorAll(&#x27;[data-p]&#x27;).forEach(b=&gt;b.setAttribute(&#x27;aria-pressed&#x27;,String(b.dataset.p===S.preset)));
  $(&#x27;presetWhy&#x27;).textContent=PREWHY[S.preset]||&#x27;Custom settings.&#x27;;
@@ -7208,7 +7246,7 @@ function renderChart(R){const box=$('cChart');if(!box)return;const ok=R.ok,Y0=20
  g+=lab.map(L=>`<text x="${L.x+8}" y="${L.y+4}" font-size="11.5" font-weight="700" fill="${L.c}">${esc(L.txt)}</text>`).join('');
  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly net profit by channel, 2027" style="width:100%;height:auto;display:block">${g}</svg>`;
  const part=S.filter(s=>!s.full).map(s=>CH[s.id].n);
- const yr=CB.reduce((a,p)=>a+p.v,0);{const pc=document.getElementById('planCash');if(pc){let run=0,low=0,lowM=-1,pos=-1;for(const p of CB){run+=p.v;if(run<low){low=run;lowM=p.x}}for(const p of CB){if(p.v>0){pos=p.x;break}}pc.textContent=CB.length?`At these settings the business runs ${low<0?`${cad0(-low)} behind at its lowest point (${M[lowM]} 2027)`:'ahead every month'}, ${pos>=0?`has its first profitable month in ${M[pos]}`:'has no profitable month in 2027'}, and ends 2027 at ${cad0(yr)} (shared bills counted once, see the chart).`:''}}$('cChartNote').textContent=`${CB.length?`The dashed black line is all channels combined: shared bills counted once and overlap removed, as in the totals, ${cad0(yr)} net over 2027. It uses calendar months (Jan–Dec 2027), so it will not match the headline above, which adds each channel’s own first 3 months. `:''}Coloured lines are each channel’s own monthly net from the month it starts on the growth timeline (tap a point for the figures). Below the solid dark line it loses money.${part.length?` ${part.join(' and ')} ${part.length>1?'show their':'shows its'} first 3 months only, because ${part.length>1?'those pages report':'that page reports'} 3 months to the combined view.`:''}`}
+ const yr=CB.reduce((a,p)=>a+p.v,0);{const pp=document.getElementById('planPass');if(pp){try{const t=(win('amazon').document.getElementById('amzLow')||{}).textContent||'',mm=t.match(/costs under about (\$[\d,]+)/);pp.textContent=mm?'about '+mm[1]+' each (worked out in the Amazon section for these settings)':'the pass mark in the Amazon section'}catch(e){}}}{const pc=document.getElementById('planCash');if(pc){let run=0,low=0,lowM=-1,pos=-1;for(const p of CB){run+=p.v;if(run<low){low=run;lowM=p.x}}for(const p of CB){if(p.v>0){pos=p.x;break}}pc.textContent=CB.length?`At these settings the business runs ${low<0?`${cad0(-low)} behind at its lowest point (${M[lowM]} 2027)`:'ahead every month'}, ${pos>=0?`has its first profitable month in ${M[pos]}`:'has no profitable month in 2027'}, and ends 2027 at ${cad0(yr)} (shared bills counted once, see the chart).`:''}}$('cChartNote').textContent=`${CB.length?`The dashed black line is all channels combined: shared bills counted once and overlap removed, as in the totals, ${cad0(yr)} net over 2027. It uses calendar months (Jan–Dec 2027), so it will not match the headline above, which adds each channel’s own first 3 months. `:''}Coloured lines are each channel’s own monthly net from the month it starts on the growth timeline (tap a point for the figures). Below the solid dark line it loses money.${part.length?` ${part.join(' and ')} ${part.length>1?'show their':'shows its'} first 3 months only, because ${part.length>1?'those pages report':'that page reports'} 3 months to the combined view.`:''}`}
 function chQ(d){const Q={net:0,revenue:0,total:0,orders:0,ad:0,fixed:0};for(const m of d.ms)for(const k in Q)Q[k]+=m[k];return Q}
 const cls=v=>v<0?'neg':'pos';
 const fig=(txt,why,c='')=>`<span class="fig ${c}" tabindex="0" role="button" data-why="${esc(why)}">${txt}</span>`;
@@ -7364,18 +7402,18 @@ function renderCombo(R){const Q=R.Q,M=R.months,ok=R.ok;if(!ok.length){$('comboIn
  <ol style="margin:6px 0 0;padding-left:20px;line-height:1.55">
   <li><b>January: fix the basics.</b> Website fixes, a bilingual sticker on each box, and an insurance quote (see the checklist).</li>
   <li><b>From January: new pages for Google and regular posts.</b> About 8 pages a month; they take about 4 months to rank, so expect little before May.</li>
-  <li><b>February: a small Amazon test.</b> About 10 sets with small ads ($100 a month: about 260 clicks over 3 months, enough to learn the real cost per sale). It passes if ad sales cost under about $23 each; the Amazon section works out the exact mark for your settings. Only 10 barcodes are needed for that.</li>
+  <li><b>February: a small Amazon test.</b> About 10 sets with small ads ($100 a month: about 260 clicks over 3 months, enough to learn the real cost per sale). It passes if ad sales cost under <span id="planPass">the pass mark in the Amazon section</span>. List them with the barcode on each box against the existing Amazon listings, so no barcodes to buy.</li>
   <li><b>March: a small Facebook and Instagram test</b> at $200 a month. Keep it only if each ad sale costs less than it earns.</li>
   <li><b>When TikTok Shop opens in Canada</b> (announced for the first half of 2027; planned here for July): post videos that link to Shop.</li>
  </ol>
  <p class="small" style="margin-top:6px">Grow only what pays: each step has a stop rule in its channel’s section. <span id="planCash"></span></p>
  <h3 style="margin-top:14px">Up-front costs</h3>
- <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left">Paid once</th><th style="text-align:right">10 sets</th><th style="text-align:right">All 377</th></tr></thead><tbody>
-  <tr><td>Trademark filing (CIPO)</td><td style="text-align:right">$478.15</td><td style="text-align:right">$478.15</td></tr>
-  <tr><td>GS1 barcodes, first year</td><td style="text-align:right">$157.50</td><td style="text-align:right">$1,202.25</td></tr>
-  <tr><td><b>Total</b></td><td style="text-align:right"><b>$635.65</b></td><td style="text-align:right"><b>$1,680.40</b></td></tr>
+ <p class="small" style="margin-top:4px"><b>Required for the plan: none beyond stock and the monthly bills.</b> You resell other makers’ sets, so Amazon listings use the barcode already on each box (or a free GTIN exemption for sets with none), and no trademark is needed to sell.</p>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><thead><tr><th style="text-align:left">Optional, paid once</th><th style="text-align:right">Cost</th></tr></thead><tbody>
+  <tr><td>Trademark on your store name (CIPO filing)</td><td style="text-align:right">$478.15</td></tr>
+  <tr><td>Your own GS1 barcodes, first year (only for a product under your own brand: 10 codes)</td><td style="text-align:right">$157.50</td></tr>
  </tbody></table></div>
- <p class="small" style="margin-top:6px">This is cash you pay up front. The monthly figures on this page already spread them out (trademark $39.85 a month; barcodes about $13 a month for 10 items, $78.75 for all 377), so don’t add them again. The trademark is optional for selling, but Amazon Brand Registry needs it. GS1: Basic $157.50 a year for 10 barcodes; Advanced $945 a year plus $257.25 activation for more than 100 (GS1 Canada). The Amazon section assumes the 10-item test; change its item count to price a full listing. <b>Optional:</b> liability insurance, about $45 a month, off by default. Monthly bills and ad budgets are in each channel and the totals.</p></div>
+ <p class="small" style="margin-top:6px">The trademark protects the store’s name; it does not give Amazon Brand Registry for other makers’ sets, which needs your own brand permanently on the product or packaging (Amazon.ca Brand Registry). It is off in every channel’s monthly bills. <b>Also optional:</b> liability insurance, about $45 a month, off by default. Monthly bills and ad budgets are in each channel and the totals.</p></div>
  <div class="card" id="j-chart"><h3>Net profit by month, 2027</h3><div id="cChart"></div><p class="small" id="cChartNote" style="margin-top:6px"></p></div>
  <div class="card" id="j-dir"><div id="cDir"></div></div>
  <div class="kpis" id="cKpis"></div>
@@ -7520,7 +7558,7 @@ show();
 
 /* update check: runs by itself on the web copy. It reads version.json next to the page (no-store) and compares its build with this page's.
    Quiet wherever there is no version.json (the hosted artifact, a file opened from the phone). Reload is a tap, never automatic; settings are saved on the device either way. */
-const BBT_BUILD='4fddbc1aa3eb',BBT_VERSION='1.10.0';
+const BBT_BUILD='89a0754d4dd7',BBT_VERSION='1.11.1';
 async function bbtCheckUpdate(){if(!/^https?:$/.test(location.protocol))return;let j;try{const r=await fetch(new URL('version.json',location.href).href,{cache:'no-store'});if(!r.ok)return;j=await r.json()}catch(e){return}
  const c=document.getElementById('updChip');if(!c||!j||!j.build)return;c.hidden=false;
  if(j.build===BBT_BUILD){c.textContent='✓ Latest version (v'+BBT_VERSION+')';c.style.background='#ecfdf5';c.style.color='#065f46';c.style.borderColor='#a7f3d0';return}
