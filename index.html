@@ -119,6 +119,7 @@ header{background:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 1px 2px rgba
 h1{font-size:clamp(16px,1.6vw,20px);font-weight:700;letter-spacing:-.01em;margin:6px 0 10px;line-height:1.35;color:#0f172a}
 .seg{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:2px;gap:2px}
 .seg button{min-height:34px;padding:6px 10px;border-radius:10px;font-size:12px;font-weight:600;color:#334155}
+.seg.ch button{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;padding:6px 4px;white-space:normal;line-height:1.15}
 .seg button:hover{color:#0f172a}
 .seg.ch{grid-template-columns:repeat(4,minmax(0,1fr))}
 .seg.ch button[aria-pressed=true]{background:#0f172a;color:#fff}
@@ -206,7 +207,8 @@ main.merged .chh.in .band{padding:10px 14px}
   <div class="row" style="margin:0 0 6px"><button type="button" class="pill" id="shLink">Copy link</button><button type="button" class="pill" id="shCode">Copy settings code</button></div>
   <textarea id="shIn" rows="2" placeholder="Paste a settings code here" aria-label="Settings code"></textarea>
   <div class="row" style="margin:6px 0 0"><button type="button" class="pill" id="shLoad">Load settings</button><button type="button" class="pill" id="shClose">Close</button></div></div>
- <span id="ver" hidden>v1.5.0 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
+ <span id="ver" hidden>v1.6.0 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
+ <span id="updChip" hidden style="display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid #e2e8f0;background:#f1f5f9;color:#334155"></span>
 </div></header>
 <div id="bar"><div class="hw"><div class="sum" id="sum" aria-live="polite" style="margin:0"></div><div class="row" id="views" style="margin:0"></div></div></div>
 <main>
@@ -7119,7 +7121,7 @@ render();
 <div id="bub" role="dialog" aria-live="polite"><span id="bubT"></span><button type="button" id="bubX" aria-label="Close">×</button></div>
 <script>
 {
-const CH={amazon:{n:'Amazon',full:'Amazon.ca',c:'var(--amz)',bg:'var(--amzbg)'},meta:{n:'Meta',full:'Meta',c:'var(--meta)',bg:'var(--metabg)'},tiktok:{n:'TikTok',full:'TikTok',c:'var(--tt)',bg:'var(--ttbg)'},web:{n:'Website',full:'Website + SEO',c:'var(--web)',bg:'var(--webbg)'}};
+const CH={amazon:{n:'Amazon',full:'Amazon',c:'var(--amz)',bg:'var(--amzbg)'},meta:{n:'Meta',full:'Meta',c:'var(--meta)',bg:'var(--metabg)'},tiktok:{n:'TikTok',full:'TikTok',c:'var(--tt)',bg:'var(--ttbg)'},web:{n:'Website',full:'Website + SEO',c:'var(--web)',bg:'var(--webbg)'}};
 const IDS=['amazon','meta','tiktok','web'];
 const KEY='bbt-combined-v1';
 let sel=['amazon'];
@@ -7481,6 +7483,16 @@ $('bubX').onclick=()=>bub.classList.remove('on');
 
 show();
 }
+
+/* update check: runs by itself on the web copy. It reads version.json next to the page (no-store) and compares its build with this page's.
+   Quiet wherever there is no version.json (the hosted artifact, a file opened from the phone). Reload is a tap, never automatic; settings are saved on the device either way. */
+const BBT_BUILD='001db6f33a15',BBT_VERSION='1.6.0';
+async function bbtCheckUpdate(){if(!/^https?:$/.test(location.protocol))return;let j;try{const r=await fetch(new URL('version.json',location.href).href,{cache:'no-store'});if(!r.ok)return;j=await r.json()}catch(e){return}
+ const c=document.getElementById('updChip');if(!c||!j||!j.build)return;c.hidden=false;
+ if(j.build===BBT_BUILD){c.textContent='✓ Latest version (v'+BBT_VERSION+')';c.style.background='#ecfdf5';c.style.color='#065f46';c.style.borderColor='#a7f3d0';return}
+ c.innerHTML='Update available (v'+String(j.version||'').replace(/[^\w.]/g,'')+') <button type="button" id="updGo" style="border:0;border-radius:999px;padding:2px 10px;background:#d97706;color:#fff;font:inherit;cursor:pointer">Reload</button>';c.style.background='#fffbeb';c.style.color='#92400e';c.style.borderColor='#fcd34d';
+ document.getElementById('updGo').onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',j.build);location.replace(u.href)}}
+bbtCheckUpdate();setInterval(bbtCheckUpdate,30*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')bbtCheckUpdate()});
 </script>
 </body>
 </html>
