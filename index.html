@@ -207,7 +207,7 @@ main.merged .chh.in .band{padding:10px 14px}
   <div class="row" style="margin:0 0 6px"><button type="button" class="pill" id="shLink">Copy link</button><button type="button" class="pill" id="shCode">Copy settings code</button></div>
   <textarea id="shIn" rows="2" placeholder="Paste a settings code here" aria-label="Settings code"></textarea>
   <div class="row" style="margin:6px 0 0"><button type="button" class="pill" id="shLoad">Load settings</button><button type="button" class="pill" id="shClose">Close</button></div></div>
- <span id="ver" hidden>v1.11.1 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
+ <span id="ver" hidden>v1.11.2 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
  <span id="updChip" hidden style="display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid #e2e8f0;background:#f1f5f9;color:#334155"></span>
 </div></header>
 <div id="bar"><div class="hw"><div class="sum" id="sum" aria-live="polite" style="margin:0"></div><div class="row" id="views" style="margin:0"></div></div></div>
@@ -5252,8 +5252,14 @@ const PRESETS={
 const clone=o=&gt;JSON.parse(JSON.stringify(o));
 const DEFAULT_P=&#x27;grow&#x27;;
 let S, preset=DEFAULT_P, base=DEFAULT_P, history=[];
-function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||&#x27;null&#x27;);if(r&amp;&amp;r.s){S=Object.assign(clone(DEF),r.s);if(!(r.v&gt;=3)){S.ship=DEF.ship;S.taxPct=DEF.taxPct}if(!(r.v&gt;=4))S.organic=0;if(!(r.v&gt;=5)){S.orgViews=DEF.orgViews;S.season=DEF.season;S.planStart=DEF.planStart;delete S.visitors}S.pl=r.v&gt;=2?Object.assign(clone(DEF.pl),r.s.pl||{}):clone(DEF.pl);S.fx_=Object.assign(clone(DEF.fx_),r.s.fx_||{});preset=r.p||&#x27;custom&#x27;;base=r.b||(PRESETS[r.p]?r.p:DEFAULT_P);return}}catch(e){}S=presetState(DEFAULT_P)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({s:S,p:preset,b:base,v:5}))}catch(e){}}
+/* saved settings follow default changes: a save keeps a copy of the defaults it was made under (d); values still equal to those move to today&#x27;s defaults, edits are kept. Older saves: insurance was on by default. */
+function bbtMigrate(s,d,D){const moved=[];const eq=(a,b)=&gt;JSON.stringify(a)===JSON.stringify(b);
+ for(const k in D){if(!(k in s))continue;if(k===&#x27;pl&#x27;||k===&#x27;fx_&#x27;){for(const id in D[k]){if(!s[k]||!s[k][id])continue;for(const f in D[k][id]){const was=d?(d[k]&amp;&amp;d[k][id]&amp;&amp;eq(s[k][id][f],d[k][id][f])):(k===&#x27;fx_&#x27;&amp;&amp;id===&#x27;ins&#x27;&amp;&amp;f===&#x27;on&#x27;&amp;&amp;s[k][id][f]===true);if(was&amp;&amp;!eq(s[k][id][f],D[k][id][f])){s[k][id][f]=JSON.parse(JSON.stringify(D[k][id][f]));moved.push(k===&#x27;fx_&#x27;&amp;&amp;id===&#x27;ins&#x27;?&#x27;liability insurance off&#x27;:id+&#x27; &#x27;+f)}}}continue}
+  if(d&amp;&amp;k in d&amp;&amp;eq(s[k],d[k])&amp;&amp;!eq(s[k],D[k])){s[k]=JSON.parse(JSON.stringify(D[k]));moved.push(k)}}
+ return moved}
+function bbtMigNote(moved){if(!moved.length)return;const show=()=&gt;{const n=document.createElement(&#x27;p&#x27;);n.style.cssText=&#x27;margin:8px 16px;padding:6px 10px;border:1px solid #a7f3d0;background:#ecfdf5;border-radius:10px;font-size:12px&#x27;;n.textContent=&#x27;Defaults updated: &#x27;+moved.join(&#x27;, &#x27;)+&#x27;. Your other settings are kept.&#x27;;document.body.insertBefore(n,document.body.firstChild)};if(document.body)show();else addEventListener(&#x27;DOMContentLoaded&#x27;,show)}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||&#x27;null&#x27;);if(r&amp;&amp;r.s){S=Object.assign(clone(DEF),r.s);if(!(r.v&gt;=3)){S.ship=DEF.ship;S.taxPct=DEF.taxPct}if(!(r.v&gt;=4))S.organic=0;if(!(r.v&gt;=5)){S.orgViews=DEF.orgViews;S.season=DEF.season;S.planStart=DEF.planStart;delete S.visitors}S.pl=r.v&gt;=2?Object.assign(clone(DEF.pl),r.s.pl||{}):clone(DEF.pl);S.fx_=Object.assign(clone(DEF.fx_),r.s.fx_||{});preset=r.p||&#x27;custom&#x27;;base=r.b||(PRESETS[r.p]?r.p:DEFAULT_P);try{bbtMigNote(bbtMigrate(S,r.d,presetState(DEFAULT_P)))}catch(e){}return}}catch(e){}S=presetState(DEFAULT_P)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({s:S,p:preset,b:base,v:5,d:presetState(DEFAULT_P)}))}catch(e){}}
 
 const $=id=&gt;document.getElementById(id);
 const esc=s=&gt;String(s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));
@@ -6356,8 +6362,14 @@ const DEFAULT_PRESET=&#x27;shop&#x27;;
 function applyMix(s,k){const m=MIXES[k];for(const p of PLACEMENTS){const c=s.pl[p.id];c.on=m[p.id]!=null;if(c.on)c.share=m[p.id]}}
 function presetState(k){const s=clone(DEF);applyMix(s,&#x27;smart&#x27;);const p=PRESETS[k]||{};for(const[a,b]of Object.entries(p)){if(a===&#x27;fixOn&#x27;){for(const[id,on]of Object.entries(b))s.fx_[id].on=on}else if(a===&#x27;mix&#x27;)applyMix(s,b);else if(a===&#x27;plOn&#x27;){for(const[id,on]of Object.entries(b)){s.pl[id].on=on}}else s[a]=b}return s}
 function base(){return presetState(DEFAULT_PRESET)}
-function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||&#x27;null&#x27;);if(r&amp;&amp;r.s){S=Object.assign(clone(DEF),r.s);S.pl=Object.assign(clone(DEF.pl),r.s.pl||{});S.fx_=Object.assign(clone(DEF.fx_),r.s.fx_||{});preset=r.p||&#x27;custom&#x27;;return}}catch(e){}S=base()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({s:S,p:preset}))}catch(e){}}
+/* saved settings follow default changes: a save keeps a copy of the defaults it was made under (d); values still equal to those move to today&#x27;s defaults, edits are kept. Older saves: insurance was on by default. */
+function bbtMigrate(s,d,D){const moved=[];const eq=(a,b)=&gt;JSON.stringify(a)===JSON.stringify(b);
+ for(const k in D){if(!(k in s))continue;if(k===&#x27;pl&#x27;||k===&#x27;fx_&#x27;){for(const id in D[k]){if(!s[k]||!s[k][id])continue;for(const f in D[k][id]){const was=d?(d[k]&amp;&amp;d[k][id]&amp;&amp;eq(s[k][id][f],d[k][id][f])):(k===&#x27;fx_&#x27;&amp;&amp;id===&#x27;ins&#x27;&amp;&amp;f===&#x27;on&#x27;&amp;&amp;s[k][id][f]===true);if(was&amp;&amp;!eq(s[k][id][f],D[k][id][f])){s[k][id][f]=JSON.parse(JSON.stringify(D[k][id][f]));moved.push(k===&#x27;fx_&#x27;&amp;&amp;id===&#x27;ins&#x27;?&#x27;liability insurance off&#x27;:id+&#x27; &#x27;+f)}}}continue}
+  if(d&amp;&amp;k in d&amp;&amp;eq(s[k],d[k])&amp;&amp;!eq(s[k],D[k])){s[k]=JSON.parse(JSON.stringify(D[k]));moved.push(k)}}
+ return moved}
+function bbtMigNote(moved){if(!moved.length)return;const show=()=&gt;{const n=document.createElement(&#x27;p&#x27;);n.style.cssText=&#x27;margin:8px 16px;padding:6px 10px;border:1px solid #a7f3d0;background:#ecfdf5;border-radius:10px;font-size:12px&#x27;;n.textContent=&#x27;Defaults updated: &#x27;+moved.join(&#x27;, &#x27;)+&#x27;. Your other settings are kept.&#x27;;document.body.insertBefore(n,document.body.firstChild)};if(document.body)show();else addEventListener(&#x27;DOMContentLoaded&#x27;,show)}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||&#x27;null&#x27;);if(r&amp;&amp;r.s){S=Object.assign(clone(DEF),r.s);S.pl=Object.assign(clone(DEF.pl),r.s.pl||{});S.fx_=Object.assign(clone(DEF.fx_),r.s.fx_||{});preset=r.p||&#x27;custom&#x27;;try{bbtMigNote(bbtMigrate(S,r.d,base()))}catch(e){}return}}catch(e){}S=base()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({s:S,p:preset,d:base()}))}catch(e){}}
 
 const $=id=&gt;document.getElementById(id);
 const esc=s=&gt;String(s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));
@@ -7558,7 +7570,7 @@ show();
 
 /* update check: runs by itself on the web copy. It reads version.json next to the page (no-store) and compares its build with this page's.
    Quiet wherever there is no version.json (the hosted artifact, a file opened from the phone). Reload is a tap, never automatic; settings are saved on the device either way. */
-const BBT_BUILD='89a0754d4dd7',BBT_VERSION='1.11.1';
+const BBT_BUILD='19e124ce3480',BBT_VERSION='1.11.2';
 async function bbtCheckUpdate(){if(!/^https?:$/.test(location.protocol))return;let j;try{const r=await fetch(new URL('version.json',location.href).href,{cache:'no-store'});if(!r.ok)return;j=await r.json()}catch(e){return}
  const c=document.getElementById('updChip');if(!c||!j||!j.build)return;c.hidden=false;
  if(j.build===BBT_BUILD){c.textContent='✓ Latest version (v'+BBT_VERSION+')';c.style.background='#ecfdf5';c.style.color='#065f46';c.style.borderColor='#a7f3d0';return}
