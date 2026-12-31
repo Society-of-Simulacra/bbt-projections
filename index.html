@@ -207,7 +207,7 @@ main.merged .chh.in .band{padding:10px 14px}
   <div class="row" style="margin:0 0 6px"><button type="button" class="pill" id="shLink">Copy link</button><button type="button" class="pill" id="shCode">Copy settings code</button></div>
   <textarea id="shIn" rows="2" placeholder="Paste a settings code here" aria-label="Settings code"></textarea>
   <div class="row" style="margin:6px 0 0"><button type="button" class="pill" id="shLoad">Load settings</button><button type="button" class="pill" id="shClose">Close</button></div></div>
- <span id="ver" hidden>v1.14.1 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
+ <span id="ver" hidden>v1.15.0 · Amazon fork of v1.10.34 · Meta v2.5.0 · TikTok v1.18.0 · Website v1.0.0</span>
  <span id="updChip" hidden style="display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid #e2e8f0;background:#f1f5f9;color:#334155"></span>
 </div></header>
 <div id="bar"><div class="hw"><div class="sum" id="sum" aria-live="polite" style="margin:0"></div><div class="row" id="views" style="margin:0"></div></div></div>
@@ -7204,6 +7204,16 @@ render();
 const CH={amazon:{n:'Amazon',full:'Amazon',c:'var(--amz)',bg:'var(--amzbg)'},meta:{n:'Meta',full:'Meta',c:'var(--meta)',bg:'var(--metabg)'},tiktok:{n:'TikTok',full:'TikTok',c:'var(--tt)',bg:'var(--ttbg)'},web:{n:'Website',full:'Website + SEO',c:'var(--web)',bg:'var(--webbg)'}};
 const IDS=['amazon','meta','tiktok','web'];
 const KEY='bbt-combined-v1';
+/* Phones: wide tables become a stack of cards, one per row, each value labelled with its column, instead of scrolling sideways. Applies to the shell and every channel frame; re-applied when a table re-renders. */
+const STK_CSS='@media (max-width:640px){.stk-wrap{overflow-x:visible!important}table.stk,table.stk tbody,table.stk tfoot{display:block!important;width:100%!important;min-width:0!important}table.stk thead{display:none!important}table.stk tr{display:block!important;border:1px solid #e2e8f0;border-radius:12px;padding:6px 10px;margin:0 0 8px;background:#fff}table.stk td,table.stk th{display:flex!important;justify-content:space-between;align-items:baseline;gap:12px;white-space:normal!important;text-align:right!important;border:0!important;padding:3px 0!important;width:auto!important;min-width:0!important;word-break:normal;overflow-wrap:anywhere}table.stk td::before,table.stk th::before{content:attr(data-label);font-weight:600;color:#475569;text-align:left;flex:0 0 auto;max-width:55%}table.stk td.stk-long,table.stk th.stk-long{display:block!important;text-align:left!important}table.stk td.stk-long::before,table.stk th.stk-long::before{display:block;max-width:none;margin-bottom:1px}table.stk tr>:first-child{display:block!important;text-align:left!important;font-weight:700;font-size:14px;border-bottom:1px solid #f1f5f9!important;padding-bottom:4px!important;margin-bottom:2px}table.stk tr>:first-child::before{content:none!important}table.stk td[data-label=""]::before{content:none}}';
+function stkDoc(doc){if(!doc||!doc.head)return;if(!doc.getElementById('stkCss')){const st=doc.createElement('style');st.id='stkCss';st.textContent=STK_CSS;doc.head.appendChild(st)}
+ const run=()=>{for(const t of doc.querySelectorAll('table')){const w=t.parentElement;if(!w)continue;const cs=doc.defaultView.getComputedStyle(w);if(!(/(auto|scroll)/.test(cs.overflowX)||w.classList.contains('stk-wrap')||t.classList.contains('stk')))continue;
+  const hr=t.tHead&&t.tHead.rows.length?t.tHead.rows[t.tHead.rows.length-1]:null;if(!hr)continue;const H=[];for(const c of hr.cells){for(let k=0;k<(c.colSpan||1);k++)H.push(c.textContent.trim())}
+  w.classList.add('stk-wrap');t.classList.add('stk');
+  for(const b of t.tBodies)for(const r of b.rows){let i=0;for(const c of r.cells){if(!c.hasAttribute('data-label')||c.dataset.stkAuto)c.setAttribute('data-label',H[i]||''),c.dataset.stkAuto=1;c.classList.toggle('stk-long',c.textContent.trim().length>38);i+=c.colSpan||1}}}};
+ run();if(!doc.__stkObs){doc.__stkObs=new doc.defaultView.MutationObserver(()=>{clearTimeout(doc.__stkT);doc.__stkT=setTimeout(run,120)});doc.__stkObs.observe(doc.body,{childList:true,subtree:true})}}
+setInterval(()=>{stkDoc(document);for(const id of ['amazon','meta','tiktok','web']){try{const f=document.getElementById('f-'+id);if(f&&f.contentDocument&&f.contentDocument.readyState==='complete')stkDoc(f.contentDocument)}catch(e){}}},1500);
+
 let sel=[...IDS];
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&Array.isArray(r.sel)&&r.sel.length){sel=r.sel.filter(x=>IDS.includes(x));if(!sel.length)sel=['amazon']}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({sel}))}catch(e){}};
@@ -7618,7 +7628,7 @@ show();
 
 /* update check: runs by itself on the web copy. It reads version.json next to the page (no-store) and compares its build with this page's.
    Quiet wherever there is no version.json (the hosted artifact, a file opened from the phone). Reload is a tap, never automatic; settings are saved on the device either way. */
-const BBT_BUILD='ef0b22af08c5',BBT_VERSION='1.14.1';
+const BBT_BUILD='52cd300b13a3',BBT_VERSION='1.15.0';
 async function bbtCheckUpdate(){if(!/^https?:$/.test(location.protocol))return;let j;try{const r=await fetch(new URL('version.json',location.href).href,{cache:'no-store'});if(!r.ok)return;j=await r.json()}catch(e){return}
  const c=document.getElementById('updChip');if(!c||!j||!j.build)return;c.hidden=false;
  if(j.build===BBT_BUILD){c.textContent='✓ Latest version (v'+BBT_VERSION+')';c.style.background='#ecfdf5';c.style.color='#065f46';c.style.borderColor='#a7f3d0';return}
